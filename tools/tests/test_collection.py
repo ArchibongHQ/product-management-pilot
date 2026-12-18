@@ -133,6 +133,35 @@ class ValidateTests(unittest.TestCase):
             self.assertEqual(result.returncode, 1, result.stdout)
             self.assertIn("does not resolve", result.stdout)
 
+    def test_codex_manifest_mismatch_caught(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pack = make_pack(tmp)
+            codex = pack / ".codex-plugin"
+            codex.mkdir()
+            (codex / "plugin.json").write_text(json.dumps({
+                "name": "wrong-name", "version": "0.1.0",
+                "description": "Tools for a small bakery team.",
+                "author": {"name": "Bakery Owner"},
+                "interface": {"displayName": "Bakery Ops"},
+                "skills": "./skills/"}))
+            result = run("validate.py", tmp)
+            self.assertEqual(result.returncode, 1, result.stdout)
+            self.assertIn("codex plugin name", result.stdout)
+
+    def test_codex_manifest_match_passes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pack = make_pack(tmp)
+            codex = pack / ".codex-plugin"
+            codex.mkdir()
+            (codex / "plugin.json").write_text(json.dumps({
+                "name": "bakery-ops", "version": "0.1.0",
+                "description": "Tools for a small bakery team.",
+                "author": {"name": "Bakery Owner"},
+                "interface": {"displayName": "Bakery Ops"},
+                "skills": "./skills/"}))
+            result = run("validate.py", tmp)
+            self.assertEqual(result.returncode, 0, result.stdout)
+
     def test_dash_scan_is_opt_in(self):
         with tempfile.TemporaryDirectory() as tmp:
             pack = make_pack(tmp)
