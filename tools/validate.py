@@ -4,6 +4,10 @@
 A pack is a folder with a skills folder, or with a plugin manifest.
 The manifest may sit at .claude-plugin/plugin.json or plugin.json.
 Skills live at skills/<name>/SKILL.md with simple frontmatter.
+A skill copied alone must keep working, so every relative file
+reference in a SKILL.md (a backtick path or link target starting
+with references/, ./ or ../) must resolve inside its own skill
+folder. Example paths in a user app are not skill references.
 House style is never imposed: dash and forbidden term scans run
 only when the user turns them on with flags or a config file in
 their own repo (--config, keys: forbid, ban_dashes).
@@ -72,6 +76,39 @@ def estimate_tokens(text):
     return round(len(text.split()) * WORDS_PER_TOKEN)
 
 
+REFERENCE_RE = re.compile(r"`([^`\n]+)`|\]\(([^)\n]+)\)")
+
+
+def reference_errors(skill_file, text):
+    """Relative references must resolve inside the skill folder.
+
+    A skill copied alone keeps only its own folder, so a reference
+    that climbs out of it, or points at a missing file inside it,
+    breaks on a copied-folder install.
+    """
+    errors = []
+    skill_dir = skill_file.parent.resolve()
+    for number, line in enumerate(text.splitlines(), 1):
+        for match in REFERENCE_RE.finditer(line):
+            ref = (match.group(1) or match.group(2)).strip()
+            ref = ref.split("#", 1)[0].split(" ", 1)[0]
+            if not ref.startswith(("references/", "./", "../")):
+                continue
+            if any(char in ref for char in "<>*{}$"):
+                continue
+            target = (skill_dir / ref).resolve()
+            if not target.is_relative_to(skill_dir):
+                errors.append(
+                    "%s:%d: reference %r resolves outside the skill "
+                    "folder, so a copied-alone skill breaks"
+                    % (skill_file, number, ref))
+            elif not target.exists():
+                errors.append(
+                    "%s:%d: reference %r does not resolve inside the "
+                    "skill folder" % (skill_file, number, ref))
+    return errors
+
+
 def validate(root, forbid=(), ban_dashes=False, copied=False):
     """Return (errors, notes). Errors and notes are file:line strings."""
     root = Path(root)
@@ -108,6 +145,7 @@ def validate(root, forbid=(), ban_dashes=False, copied=False):
             errors.append("%s:1: pack has no skills" % pack)
         for skill_file in skill_files:
             text = skill_file.read_text(encoding="utf-8", errors="replace")
+            errors.extend(reference_errors(skill_file, text))
             fields, err = parse_frontmatter(text)
             if err:
                 errors.append("%s:1: %s" % (skill_file, err))
