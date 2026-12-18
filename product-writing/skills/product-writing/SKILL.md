@@ -143,14 +143,25 @@ State first: done, running, pending, blocked. Then numbers, dates, risks, and de
 
 Answer the question asked. State what is known, what is being checked, and when the next update comes. Promise only what the ledger supports.
 
-## Output shape
+## Output shape: sendable first, apparatus after
 
-- The document, ready for owner review.
-- The fact ledger behind it, kept with the draft.
-- Open questions, marked in place and listed at the end.
+The document the reader receives comes first, complete and
+sendable as written, with nothing in it that exists only to prove
+the method. A stakeholder update buried under its own fact ledger
+has failed, however faithful it is.
+
+After the document, under a clear divider the owner can delete
+in one cut, the checking apparatus:
+
+- Open questions, at most five, each with the default applied in
+  the document. Unclear points flagged inside the document count
+  against this budget; do not flag the same point twice.
 - Commitments list: each promise, owner, and date, for sign-off.
-- Voice source used: guide, sample or profile name, in one line.
-- Anything deliberately left out, with the reason.
+- Fact ledger, compact: one line per fact with its source, kept
+  with the draft for audit. Never repeat the document fact by
+  fact at greater length than the document itself.
+- Voice source used, in one line. Anything deliberately left
+  out, with the reason.
 
 ## Quality bar
 

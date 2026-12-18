@@ -132,29 +132,35 @@ Two honest edges: research skills use the web when their job is research, throug
 
 ## Evidence and limits
 
-The comparative run has been run: 6 frozen scenarios, 3 arms, same
-model, fresh sessions, blind judging, one run per arm, 18 December
-2026. Wins shown here, full data including the loss in
-[evidence/RESULTS.md](evidence/RESULTS.md) and
-[evidence/results.json](evidence/results.json).
+Two comparative rounds have been run, 18 December 2026: the
+first 6 frozen scenarios, 3 arms, one run per arm; then, after
+fixes for the published loss, the same 6 scenarios at 3 reruns
+per arm plus 6 PM core scenarios. Blind judging throughout.
+Wins shown here, full data including losses in
+[evidence/RESULTS.md](evidence/RESULTS.md).
 
 ![Comparative results chart](evidence/results-chart.png)
 
-- Blind decision quality: this collection 4.83 of 5, comparison
-  collection 4.50, no collection 4.17. Both judges picked this
-  collection to act on in 5 of 6 scenarios.
-- Estimated tokens: 73,758 against 138,698 for the comparison
-  collection, about half. Estimate method in the results file.
-- Defect catch tied at 15 of 15 seeded defects for every arm, so
-  no defect-catch win is claimed. One scenario was lost on decision
-  quality, rerun once after a routing and certainty fix, and lost
-  again at lower token cost. Both losses are published in full in
-  the evidence folder.
+- Round 2, original 6: blind decision quality 4.36 of 5 against
+  4.19 for the comparison collection and 4.17 for no collection.
+  Act-on picks 23 of 36 against 8. Estimated tokens about half,
+  136,210 against 271,055 over 18 runs each.
+- Defect catch tied at 45 of 45 seeded defects in round 2, so no
+  defect-catch win is claimed. The scenario lost twice in round 1
+  scored 5.0 in all three round 2 reruns. A different scenario,
+  the stakeholder update, was lost in round 2 and is published
+  with its cause.
+- Owner questions remain higher than the comparison collection,
+  55 against 46 over 18 runs, down from 55 against 51 over 6.
+  That bar is not met and is stated, not hidden.
+- PM core scenarios: quality 4.75 against 4.50, tokens lower,
+  questions lower, seeded defects keyword-counted below the bare
+  agent. Single run per arm.
 
 One proof build exists: [examples/proof-build](examples/proof-build/README.md), a clinic appointment waitlist built by following the Pilot flow. It is our own local example, not live, with no users and no payments. Its gate answer is no-go for real use, with reasons.
 
-Limits to know now: six scenarios and one run per arm is a single
-sample, not general proof. Confidence in a proposal is judgement
+Limits to know now: twelve scenarios on one model with model
+judges is evidence, not general proof. Confidence in a proposal is judgement
 on evidence, not a guarantee. A fresh reviewer catches more
 defects, not all defects. Provider steps age as providers change
 their consoles, so the job, checks and traps come first in every

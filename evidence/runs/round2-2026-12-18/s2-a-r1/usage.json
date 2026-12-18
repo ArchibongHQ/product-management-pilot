@@ -1,0 +1,9 @@
+{
+ "skills_loaded": "derive-tests, test-harness",
+ "loaded_skill_words": 1727,
+ "output_words": 1151,
+ "owner_questions": 2,
+ "estimated_tokens_total": 5097,
+ "measured": false,
+ "method": "round((loaded skill words + output words) x 1.33) + always-carried description estimate (A 1269, B 2350, none 0). Estimate, not a platform usage record."
+}

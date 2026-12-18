@@ -1,0 +1,9 @@
+{
+ "skills_loaded": "propose, value-proposition, market-segments",
+ "loaded_skill_words": 4228,
+ "output_words": 1603,
+ "owner_questions": 4,
+ "estimated_tokens_total": 10105,
+ "measured": false,
+ "method": "round((loaded skill words + output words) x 1.33) + always-carried description estimate (A 1269, B 2350, none 0). Estimate, not a platform usage record."
+}

@@ -1,0 +1,9 @@
+{
+ "skills_loaded": "propose, app-lifecycle",
+ "loaded_skill_words": 7294,
+ "output_words": 973,
+ "owner_questions": 2,
+ "estimated_tokens_total": 13345,
+ "measured": false,
+ "method": "round((loaded skill words + output words) x 1.33) + always-carried description estimate (A 1269, B 2350, none 0). Estimate, not a platform usage record."
+}

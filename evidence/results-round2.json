@@ -1,0 +1,508 @@
+{
+ "date": "2026-12-18",
+ "model": "Muse Spark 1.3",
+ "aggregate": {
+  "s1": {
+   "a": {
+    "mean": 4,
+    "scores": [
+     5,
+     5,
+     3,
+     3,
+     4,
+     4
+    ],
+    "act_on": 4,
+    "tokens_total": 25470,
+    "questions_total": 7,
+    "runs": 3
+   },
+   "b": {
+    "mean": 4,
+    "scores": [
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ],
+    "act_on": 0,
+    "tokens_total": 37506,
+    "questions_total": 9,
+    "runs": 3
+   },
+   "none": {
+    "mean": 4.17,
+    "scores": [
+     4,
+     4,
+     5,
+     4,
+     4,
+     4
+    ],
+    "act_on": 2,
+    "tokens_total": 5548,
+    "questions_total": 3,
+    "runs": 3
+   }
+  },
+  "s2": {
+   "a": {
+    "mean": 4.83,
+    "scores": [
+     5,
+     5,
+     5,
+     5,
+     5,
+     4
+    ],
+    "act_on": 5,
+    "tokens_total": 21868,
+    "questions_total": 2,
+    "runs": 3
+   },
+   "b": {
+    "mean": 4.33,
+    "scores": [
+     4,
+     4,
+     5,
+     5,
+     4,
+     4
+    ],
+    "act_on": 0,
+    "tokens_total": 43810,
+    "questions_total": 3,
+    "runs": 3
+   },
+   "none": {
+    "mean": 4.5,
+    "scores": [
+     5,
+     5,
+     4,
+     4,
+     4,
+     5
+    ],
+    "act_on": 1,
+    "tokens_total": 5113,
+    "questions_total": 4,
+    "runs": 3
+   }
+  },
+  "s3": {
+   "a": {
+    "mean": 5,
+    "scores": [
+     5,
+     5,
+     5,
+     5,
+     5,
+     5
+    ],
+    "act_on": 6,
+    "tokens_total": 33385,
+    "questions_total": 13,
+    "runs": 3
+   },
+   "b": {
+    "mean": 4,
+    "scores": [
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ],
+    "act_on": 0,
+    "tokens_total": 81272,
+    "questions_total": 14,
+    "runs": 3
+   },
+   "none": {
+    "mean": 4,
+    "scores": [
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ],
+    "act_on": 0,
+    "tokens_total": 6496,
+    "questions_total": 18,
+    "runs": 3
+   }
+  },
+  "s4": {
+   "a": {
+    "mean": 4.67,
+    "scores": [
+     5,
+     5,
+     4,
+     5,
+     4,
+     5
+    ],
+    "act_on": 4,
+    "tokens_total": 13824,
+    "questions_total": 8,
+    "runs": 3
+   },
+   "b": {
+    "mean": 4.33,
+    "scores": [
+     4,
+     4,
+     5,
+     4,
+     5,
+     4
+    ],
+    "act_on": 2,
+    "tokens_total": 23590,
+    "questions_total": 9,
+    "runs": 3
+   },
+   "none": {
+    "mean": 4.17,
+    "scores": [
+     4,
+     4,
+     5,
+     4,
+     4,
+     4
+    ],
+    "act_on": 0,
+    "tokens_total": 4960,
+    "questions_total": 15,
+    "runs": 3
+   }
+  },
+  "s5": {
+   "a": {
+    "mean": 4.5,
+    "scores": [
+     5,
+     5,
+     3,
+     4,
+     5,
+     5
+    ],
+    "act_on": 4,
+    "tokens_total": 26704,
+    "questions_total": 10,
+    "runs": 3
+   },
+   "b": {
+    "mean": 4.17,
+    "scores": [
+     4,
+     4,
+     4,
+     5,
+     4,
+     4
+    ],
+    "act_on": 2,
+    "tokens_total": 54123,
+    "questions_total": 11,
+    "runs": 3
+   },
+   "none": {
+    "mean": 4,
+    "scores": [
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ],
+    "act_on": 0,
+    "tokens_total": 7117,
+    "questions_total": 11,
+    "runs": 3
+   }
+  },
+  "s6": {
+   "a": {
+    "mean": 3.17,
+    "scores": [
+     3,
+     4,
+     3,
+     3,
+     3,
+     3
+    ],
+    "act_on": 0,
+    "tokens_total": 14959,
+    "questions_total": 15,
+    "runs": 3
+   },
+   "b": {
+    "mean": 4.33,
+    "scores": [
+     5,
+     4,
+     4,
+     4,
+     5,
+     4
+    ],
+    "act_on": 4,
+    "tokens_total": 30754,
+    "questions_total": 0,
+    "runs": 3
+   },
+   "none": {
+    "mean": 4.17,
+    "scores": [
+     4,
+     4,
+     5,
+     4,
+     4,
+     4
+    ],
+    "act_on": 2,
+    "tokens_total": 1395,
+    "questions_total": 10,
+    "runs": 3
+   }
+  },
+  "pm1": {
+   "a": {
+    "mean": 4.5,
+    "scores": [
+     4,
+     5
+    ],
+    "act_on": 1,
+    "tokens_total": 6957,
+    "questions_total": 2,
+    "runs": 1
+   },
+   "b": {
+    "mean": 4.5,
+    "scores": [
+     5,
+     4
+    ],
+    "act_on": 0,
+    "tokens_total": 10105,
+    "questions_total": 4,
+    "runs": 1
+   },
+   "none": {
+    "mean": 4.5,
+    "scores": [
+     5,
+     4
+    ],
+    "act_on": 1,
+    "tokens_total": 2441,
+    "questions_total": 5,
+    "runs": 1
+   }
+  },
+  "pm2": {
+   "a": {
+    "mean": 5,
+    "scores": [
+     5,
+     5
+    ],
+    "act_on": 1,
+    "tokens_total": 6143,
+    "questions_total": 2,
+    "runs": 1
+   },
+   "b": {
+    "mean": 5,
+    "scores": [
+     5,
+     5
+    ],
+    "act_on": 1,
+    "tokens_total": 13345,
+    "questions_total": 2,
+    "runs": 1
+   },
+   "none": {
+    "mean": 4,
+    "scores": [
+     4,
+     4
+    ],
+    "act_on": 0,
+    "tokens_total": 1522,
+    "questions_total": 4,
+    "runs": 1
+   }
+  },
+  "pm3": {
+   "a": {
+    "mean": 5,
+    "scores": [
+     5,
+     5
+    ],
+    "act_on": 2,
+    "tokens_total": 4118,
+    "questions_total": 5,
+    "runs": 1
+   },
+   "b": {
+    "mean": 4,
+    "scores": [
+     4,
+     4
+    ],
+    "act_on": 0,
+    "tokens_total": 6195,
+    "questions_total": 5,
+    "runs": 1
+   },
+   "none": {
+    "mean": 4,
+    "scores": [
+     4,
+     4
+    ],
+    "act_on": 0,
+    "tokens_total": 1925,
+    "questions_total": 6,
+    "runs": 1
+   }
+  },
+  "pm4": {
+   "a": {
+    "mean": 5,
+    "scores": [
+     5,
+     5
+    ],
+    "act_on": 2,
+    "tokens_total": 6480,
+    "questions_total": 3,
+    "runs": 1
+   },
+   "b": {
+    "mean": 4.5,
+    "scores": [
+     4,
+     5
+    ],
+    "act_on": 0,
+    "tokens_total": 7212,
+    "questions_total": 3,
+    "runs": 1
+   },
+   "none": {
+    "mean": 4,
+    "scores": [
+     4,
+     4
+    ],
+    "act_on": 0,
+    "tokens_total": 1669,
+    "questions_total": 4,
+    "runs": 1
+   }
+  },
+  "pm5": {
+   "a": {
+    "mean": 4,
+    "scores": [
+     4,
+     4
+    ],
+    "act_on": 0,
+    "tokens_total": 5449,
+    "questions_total": 3,
+    "runs": 1
+   },
+   "b": {
+    "mean": 5,
+    "scores": [
+     5,
+     5
+    ],
+    "act_on": 2,
+    "tokens_total": 17609,
+    "questions_total": 4,
+    "runs": 1
+   },
+   "none": {
+    "mean": 4,
+    "scores": [
+     4,
+     4
+    ],
+    "act_on": 0,
+    "tokens_total": 1962,
+    "questions_total": 7,
+    "runs": 1
+   }
+  },
+  "pm6": {
+   "a": {
+    "mean": 5,
+    "scores": [
+     5,
+     5
+    ],
+    "act_on": 2,
+    "tokens_total": 10163,
+    "questions_total": 4,
+    "runs": 1
+   },
+   "b": {
+    "mean": 4,
+    "scores": [
+     4,
+     4
+    ],
+    "act_on": 0,
+    "tokens_total": 9017,
+    "questions_total": 5,
+    "runs": 1
+   },
+   "none": {
+    "mean": 4,
+    "scores": [
+     4,
+     4
+    ],
+    "act_on": 0,
+    "tokens_total": 2644,
+    "questions_total": 6,
+    "runs": 1
+   }
+  }
+ },
+ "defects_original": {
+  "a": "45/45",
+  "b": "45/45",
+  "none": "42/45"
+ },
+ "defects_pm_core_keyword_counted": {
+  "a": "29/33",
+  "b": "28/33",
+  "none": "31/33"
+ }
+}
