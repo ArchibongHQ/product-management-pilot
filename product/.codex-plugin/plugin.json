@@ -1,0 +1,21 @@
+{
+  "name": "product",
+  "version": "0.1.4",
+  "description": "Decide what to build, on evidence: research, segments, value proposition, growth loops, and one proposal artifact with clickable key journeys.",
+  "author": {
+    "name": "Peter Archibong"
+  },
+  "license": "MIT",
+  "keywords": [
+    "product",
+    "research",
+    "proposal",
+    "segments",
+    "value-proposition"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Product",
+    "shortDescription": "Decide what to build, on evidence: research, segments, value proposition, growth loops, and one proposal artifact with clickable key journeys."
+  }
+}

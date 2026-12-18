@@ -4,6 +4,16 @@ All notable changes to this collection are recorded here. Versions
 follow semantic versioning: MAJOR for breaking changes, MINOR for
 new skills or packs, PATCH for fixes and wording.
 
+## 0.1.4
+
+Codex shapes verified against the official Codex documentation
+and shipped: `.codex-plugin/plugin.json` in every pack and
+`.agents/plugins/marketplace.json` at the root. The manual skill
+agent files match the documented invocation policy shape. The
+validator checks Codex manifest name, required fields and skills
+path, with seeded tests. A live Codex install stays with the
+fresh-user proof, stated in the install guide.
+
 ## 0.1.3
 
 Ship-check routing budget and certainty labels, after the

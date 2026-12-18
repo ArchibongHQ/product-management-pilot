@@ -82,20 +82,26 @@ the same. Only the file count changed, and the reason is written here.
 | `app-stack/skills/mcp-server/scripts/validate-tools.mjs` | Node ESM (.mjs) | Node 18 or later | none, standard library only | `node validate-tools.mjs --file FILE` | Tool lists are JSON in the Node ecosystem. Offline shape check. | none |
 | `agent-harness/skills/flight-deck/owner-page.html` | Single file HTML | Any modern browser, no build | none | open the file | Owner page must open anywhere with no build step. | none |
 | `agent-harness/skills/flight-deck/tools/test_owner_page.cjs` | CommonJS (.cjs) | Node 18 or later | none, plain require | `node tools/test_owner_page.cjs` | Plain require runs with no package type setup in the user repo. | none |
-| `agent-harness/skills/handover/agents/openai.yaml` | YAML | host that reads agents/openai.yaml | none | host reads the file | Manual skill agent file. Host format decides the language. | shape assumed, see below |
-| `agent-harness/skills/retro/agents/openai.yaml` | YAML | host that reads agents/openai.yaml | none | host reads the file | Manual skill agent file. Host format decides the language. | shape assumed, see below |
-| `ai-shipping/skills/ship-check/agents/openai.yaml` | YAML | host that reads agents/openai.yaml | none | host reads the file | Manual skill agent file. Host format decides the language. | shape assumed, see below |
-| `product/skills/start-here/agents/openai.yaml` | YAML | host that reads agents/openai.yaml | none | host reads the file | Manual skill agent file. Host format decides the language. | shape assumed, see below |
+| `agent-harness/skills/handover/agents/openai.yaml` | YAML | host that reads agents/openai.yaml | none | host reads the file | Manual skill agent file. Host format decides the language. | shape verified 18 Dec 2026, see below |
+| `agent-harness/skills/retro/agents/openai.yaml` | YAML | host that reads agents/openai.yaml | none | host reads the file | Manual skill agent file. Host format decides the language. | shape verified 18 Dec 2026, see below |
+| `ai-shipping/skills/ship-check/agents/openai.yaml` | YAML | host that reads agents/openai.yaml | none | host reads the file | Manual skill agent file. Host format decides the language. | shape verified 18 Dec 2026, see below |
+| `product/skills/start-here/agents/openai.yaml` | YAML | host that reads agents/openai.yaml | none | host reads the file | Manual skill agent file. Host format decides the language. | shape verified 18 Dec 2026, see below |
 
 ## Deviations and assumptions
 
-1. YAML shape assumed, not verified in this slice. The files use an
+1. YAML and Codex manifest shapes verified 18 December 2026 against
+   the official Codex documentation (Build plugins and Agent Skills,
+   developers.openai.com/codex). The manual skill files use an
    `interface` block with `display_name`, `short_description`, and
-   `default_prompt`, plus `policy.allow_implicit_invocation: false` for
-   manual invocation. That is the common shape for hosts that read
-   `agents/openai.yaml`. Confirm field names against the host version
-   before release. If a field differs, change the YAML only. The skill
-   text does not depend on it.
+   `default_prompt`, plus `policy.allow_implicit_invocation: false`,
+   which the docs define as explicit invocation only. Each pack also
+   carries `.codex-plugin/plugin.json` (name, version, description,
+   author, interface display name, skills path) and the repo carries
+   `.agents/plugins/marketplace.json` with one entry per pack, each
+   source path relative to the marketplace root. The validator checks
+   the Codex manifest name, required fields and skills path. What is
+   not proven: a live Codex install on a clean machine. That stays
+   with the fresh-user proof, and the install guide says so.
 2. TypeScript templates import nothing outside the template folder.
    Two shim files, `jsx.d.ts` and `react-shim.d.ts`, stand in for React
    and JSX types so the set typechecks alone. The user deletes both once

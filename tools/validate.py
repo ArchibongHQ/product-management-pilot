@@ -137,6 +137,34 @@ def validate(root, forbid=(), ban_dashes=False, copied=False):
                 errors.append(
                     "%s:1: plugin name %r does not match folder %r"
                     % (manifest, data["name"], pack.name))
+        codex_manifest = pack / ".codex-plugin" / "plugin.json"
+        if codex_manifest.is_file():
+            try:
+                cdata = json.loads(codex_manifest.read_text(encoding="utf-8"))
+            except (ValueError, UnicodeDecodeError) as exc:
+                errors.append("%s:1: codex plugin.json is not valid JSON (%s)"
+                              % (codex_manifest, exc))
+                cdata = {}
+            if cdata.get("name") and cdata["name"] != pack.name:
+                errors.append(
+                    "%s:1: codex plugin name %r does not match folder %r"
+                    % (codex_manifest, cdata["name"], pack.name))
+            for field in ("version", "description"):
+                if not str(cdata.get(field, "")).strip():
+                    errors.append("%s:1: codex plugin.json missing %s"
+                                  % (codex_manifest, field))
+            if not str(cdata.get("author", {}).get("name", "")).strip():
+                errors.append("%s:1: codex plugin.json missing author.name"
+                              % codex_manifest)
+            if not str(cdata.get("interface", {}).get(
+                    "displayName", "")).strip():
+                errors.append(
+                    "%s:1: codex plugin.json missing interface.displayName"
+                    % codex_manifest)
+            skills_path = str(cdata.get("skills", ""))
+            if skills_path and not (pack / skills_path).is_dir():
+                errors.append("%s:1: codex skills path %r does not resolve"
+                              % (codex_manifest, skills_path))
         if not copied and not (pack / "README.md").is_file():
             errors.append("%s:1: pack has no README.md" % pack)
         skills_dir = pack / "skills"

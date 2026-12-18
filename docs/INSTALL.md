@@ -59,7 +59,7 @@ codex plugin list
 
 Then install the packs you want from the list the second command shows, using the install command your Codex version prints for a listed plugin.
 
-Honest note on shape: the per-pack Codex plugin manifest shape is to be verified in the clean-install test before the first release. Until that test passes on a clean machine, treat the Codex path as marketplace add plus the listed install step, and use the copy-by-hand path below if your Codex version does not list the packs. This guide will carry the exact verified manifest shape once the test proves it. Nothing here guesses at a file format.
+Shape, verified 18 December 2026 against the official Codex documentation: each pack carries `.codex-plugin/plugin.json` with name, version, description, author, interface display name and skills path, and the repo carries `.agents/plugins/marketplace.json` with one entry per pack. The four manual skills carry `agents/openai.yaml` with `policy.allow_implicit_invocation: false`, so Codex runs them only when you name them. Honest limit: a live Codex install on a clean machine is part of the fresh-user proof. If your Codex version does not list the packs, use the copy-by-hand path below and open an issue with your Codex version.
 
 ## Skills CLI (Cursor, Gemini CLI, OpenCode, Copilot, Windsurf and others)
 

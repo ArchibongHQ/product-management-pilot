@@ -1,0 +1,22 @@
+{
+  "name": "app-stack",
+  "version": "0.1.4",
+  "description": "Run a web app for real users, provider-neutral: auth, database, environments, email, legal pages, analytics, uptime, MCP and in-app agents.",
+  "author": {
+    "name": "Peter Archibong"
+  },
+  "license": "MIT",
+  "keywords": [
+    "saas",
+    "auth",
+    "database",
+    "email",
+    "analytics",
+    "legal"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "App Stack",
+    "shortDescription": "Run a web app for real users, provider-neutral: auth, database, environments, email, legal pages, analytics, uptime, MCP and in-app agents."
+  }
+}
