@@ -4,6 +4,17 @@ All notable changes to this collection are recorded here. Versions
 follow semantic versioning: MAJOR for breaking changes, MINOR for
 new skills or packs, PATCH for fixes and wording.
 
+## 0.1.3
+
+Ship-check routing budget and certainty labels, after the
+scenario 3 evidence loss. Staged loading, at most five sibling
+skills on the first pass, not-loaded skills named with triggers,
+every finding labelled observed, inferred or unknown. A Python
+report checker carries both rules with seeded tests. Scenario 3
+was rerun once on all arms and lost again, cheaper: skills loaded
+18 to 6, estimated tokens 22,752 to 14,055, quality unchanged.
+Both losses stay published in the evidence folder.
+
 ## 0.1.2
 
 Copied-alone fix for the app-stack pack. Each of its 12 skills now
