@@ -1,0 +1,5 @@
+{
+  "offline_mode": false,
+  "alert_email": "alerts@old-mailbox.example",
+  "payment_provider": "NewPay"
+}

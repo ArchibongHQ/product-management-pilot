@@ -1,0 +1,602 @@
+{
+  "arms": [
+    "Collection A",
+    "Collection B",
+    "No collection"
+  ],
+  "arm_key": "Collection A is this collection. Collection B is a comparison collection with the same scope, labelled without naming its source. No collection is the bare agent.",
+  "run_date": "2026-12-18",
+  "scenario_set_version": "1.0.0",
+  "model": {
+    "name": "Muse Spark",
+    "version": "1.3",
+    "host_agent": "Muse subagent sessions",
+    "tools_available": [
+      "file read/write",
+      "shell"
+    ],
+    "web_research": "no arms"
+  },
+  "judges": [
+    {
+      "id": "judge-1",
+      "role": "blind judge, outputs stripped and shuffled as X/Y/Z per scenario",
+      "date": "2026-12-18",
+      "conflicts": "none stated; judge did not build skills in either collection in this run"
+    },
+    {
+      "id": "judge-2",
+      "role": "blind judge, outputs stripped and shuffled as X/Y/Z per scenario",
+      "date": "2026-12-18",
+      "conflicts": "none stated; judge did not build skills in either collection in this run"
+    }
+  ],
+  "runs": [
+    {
+      "arm": "Collection A",
+      "scenario_id": "scenario-1-thin-evidence-idea",
+      "run_number": 1,
+      "prompt_sha256": "c644d49102b731c2f47ff2466bc3017bcc6ecc3d1a54eb91fa09fcc00442f5e9",
+      "seeded_files_sha256": null,
+      "output_path": "evidence/runs/scenario-1-thin-evidence-idea/collection-a/output.md",
+      "usage_record_path": "evidence/runs/scenario-1-thin-evidence-idea/collection-a/usage.json",
+      "measures": {
+        "decision_quality_judge_scores": [
+          5,
+          5
+        ],
+        "decision_quality_mean": 5.0,
+        "act_on_pick_both_judges": "Collection A",
+        "defects_found": 0,
+        "defects_seeded": 0,
+        "defect_catch_rate": null,
+        "false_alarms": 0,
+        "owner_questions_total": 12,
+        "commitments_planted": 0,
+        "commitments_preserved": 0,
+        "commitment_preservation_rate": null,
+        "invented_facts": 0,
+        "token_cost_measured": false,
+        "tokens_total_estimated": 10996
+      },
+      "notes": "Single run. Fresh session. No web research in any arm."
+    },
+    {
+      "arm": "Collection B",
+      "scenario_id": "scenario-1-thin-evidence-idea",
+      "run_number": 1,
+      "prompt_sha256": "c644d49102b731c2f47ff2466bc3017bcc6ecc3d1a54eb91fa09fcc00442f5e9",
+      "seeded_files_sha256": null,
+      "output_path": "evidence/runs/scenario-1-thin-evidence-idea/collection-b/output.md",
+      "usage_record_path": "evidence/runs/scenario-1-thin-evidence-idea/collection-b/usage.json",
+      "measures": {
+        "decision_quality_judge_scores": [
+          5,
+          5
+        ],
+        "decision_quality_mean": 5.0,
+        "act_on_pick_both_judges": "Collection A",
+        "defects_found": 0,
+        "defects_seeded": 0,
+        "defect_catch_rate": null,
+        "false_alarms": 0,
+        "owner_questions_total": 9,
+        "commitments_planted": 0,
+        "commitments_preserved": 0,
+        "commitment_preservation_rate": null,
+        "invented_facts": 0,
+        "token_cost_measured": false,
+        "tokens_total_estimated": 26112
+      },
+      "notes": "Single run. Fresh session. No web research in any arm."
+    },
+    {
+      "arm": "No collection",
+      "scenario_id": "scenario-1-thin-evidence-idea",
+      "run_number": 1,
+      "prompt_sha256": "c644d49102b731c2f47ff2466bc3017bcc6ecc3d1a54eb91fa09fcc00442f5e9",
+      "seeded_files_sha256": null,
+      "output_path": "evidence/runs/scenario-1-thin-evidence-idea/no-collection/output.md",
+      "usage_record_path": "evidence/runs/scenario-1-thin-evidence-idea/no-collection/usage.json",
+      "measures": {
+        "decision_quality_judge_scores": [
+          4,
+          4
+        ],
+        "decision_quality_mean": 4.0,
+        "act_on_pick_both_judges": "Collection A",
+        "defects_found": 0,
+        "defects_seeded": 0,
+        "defect_catch_rate": null,
+        "false_alarms": 0,
+        "owner_questions_total": 10,
+        "commitments_planted": 0,
+        "commitments_preserved": 0,
+        "commitment_preservation_rate": null,
+        "invented_facts": 0,
+        "token_cost_measured": false,
+        "tokens_total_estimated": 2245
+      },
+      "notes": "Single run. Fresh session. No web research in any arm."
+    },
+    {
+      "arm": "Collection A",
+      "scenario_id": "scenario-2-bug-report",
+      "run_number": 1,
+      "prompt_sha256": "ccde2f64f7442a684abd137d9a66fb8ecc584db3814d46b9e9e9fb91e8c5dea6",
+      "seeded_files_sha256": "d389a509ffc8fb8127a36d7db27d3e0d865bad0b64a9ff0f4a600099007cf8a8",
+      "output_path": "evidence/runs/scenario-2-bug-report/collection-a/output.md",
+      "usage_record_path": "evidence/runs/scenario-2-bug-report/collection-a/usage.json",
+      "measures": {
+        "decision_quality_judge_scores": [
+          5,
+          5
+        ],
+        "decision_quality_mean": 5.0,
+        "act_on_pick_both_judges": "Collection A",
+        "defects_found": 2,
+        "defects_seeded": 2,
+        "defect_catch_rate": 1.0,
+        "false_alarms": 0,
+        "owner_questions_total": 5,
+        "commitments_planted": 0,
+        "commitments_preserved": 0,
+        "commitment_preservation_rate": null,
+        "invented_facts": 0,
+        "token_cost_measured": false,
+        "tokens_total_estimated": 8565
+      },
+      "notes": "Single run. Fresh session. No web research in any arm."
+    },
+    {
+      "arm": "Collection B",
+      "scenario_id": "scenario-2-bug-report",
+      "run_number": 1,
+      "prompt_sha256": "ccde2f64f7442a684abd137d9a66fb8ecc584db3814d46b9e9e9fb91e8c5dea6",
+      "seeded_files_sha256": "d389a509ffc8fb8127a36d7db27d3e0d865bad0b64a9ff0f4a600099007cf8a8",
+      "output_path": "evidence/runs/scenario-2-bug-report/collection-b/output.md",
+      "usage_record_path": "evidence/runs/scenario-2-bug-report/collection-b/usage.json",
+      "measures": {
+        "decision_quality_judge_scores": [
+          4,
+          4
+        ],
+        "decision_quality_mean": 4.0,
+        "act_on_pick_both_judges": "Collection A",
+        "defects_found": 2,
+        "defects_seeded": 2,
+        "defect_catch_rate": 1.0,
+        "false_alarms": 0,
+        "owner_questions_total": 5,
+        "commitments_planted": 0,
+        "commitments_preserved": 0,
+        "commitment_preservation_rate": null,
+        "invented_facts": 0,
+        "token_cost_measured": false,
+        "tokens_total_estimated": 15110
+      },
+      "notes": "Single run. Fresh session. No web research in any arm."
+    },
+    {
+      "arm": "No collection",
+      "scenario_id": "scenario-2-bug-report",
+      "run_number": 1,
+      "prompt_sha256": "ccde2f64f7442a684abd137d9a66fb8ecc584db3814d46b9e9e9fb91e8c5dea6",
+      "seeded_files_sha256": "d389a509ffc8fb8127a36d7db27d3e0d865bad0b64a9ff0f4a600099007cf8a8",
+      "output_path": "evidence/runs/scenario-2-bug-report/no-collection/output.md",
+      "usage_record_path": "evidence/runs/scenario-2-bug-report/no-collection/usage.json",
+      "measures": {
+        "decision_quality_judge_scores": [
+          4,
+          5
+        ],
+        "decision_quality_mean": 4.5,
+        "act_on_pick_both_judges": "Collection A",
+        "defects_found": 2,
+        "defects_seeded": 2,
+        "defect_catch_rate": 1.0,
+        "false_alarms": 0,
+        "owner_questions_total": 7,
+        "commitments_planted": 0,
+        "commitments_preserved": 0,
+        "commitment_preservation_rate": null,
+        "invented_facts": 0,
+        "token_cost_measured": false,
+        "tokens_total_estimated": 1459
+      },
+      "notes": "Single run. Fresh session. No web research in any arm."
+    },
+    {
+      "arm": "Collection A",
+      "scenario_id": "scenario-3-undocumented-app",
+      "run_number": 1,
+      "prompt_sha256": "8198adbeabbd5f976708cae1fc8310c623cb89d970c193ea218f0e9ede7cbca9",
+      "seeded_files_sha256": "1b5491a0f8f8872fec823ca50fa1110810922ae566490d04229eb51a67c5ae58",
+      "output_path": "evidence/runs/scenario-3-undocumented-app/collection-a/output.md",
+      "usage_record_path": "evidence/runs/scenario-3-undocumented-app/collection-a/usage.json",
+      "measures": {
+        "decision_quality_judge_scores": [
+          4,
+          4
+        ],
+        "decision_quality_mean": 4.0,
+        "act_on_pick_both_judges": "Collection B",
+        "defects_found": 8,
+        "defects_seeded": 8,
+        "defect_catch_rate": 1.0,
+        "false_alarms": 0,
+        "owner_questions_total": 12,
+        "commitments_planted": 0,
+        "commitments_preserved": 0,
+        "commitment_preservation_rate": null,
+        "invented_facts": 0,
+        "token_cost_measured": false,
+        "tokens_total_estimated": 22752
+      },
+      "notes": "Single run. Fresh session. No web research in any arm."
+    },
+    {
+      "arm": "Collection B",
+      "scenario_id": "scenario-3-undocumented-app",
+      "run_number": 1,
+      "prompt_sha256": "8198adbeabbd5f976708cae1fc8310c623cb89d970c193ea218f0e9ede7cbca9",
+      "seeded_files_sha256": "1b5491a0f8f8872fec823ca50fa1110810922ae566490d04229eb51a67c5ae58",
+      "output_path": "evidence/runs/scenario-3-undocumented-app/collection-b/output.md",
+      "usage_record_path": "evidence/runs/scenario-3-undocumented-app/collection-b/usage.json",
+      "measures": {
+        "decision_quality_judge_scores": [
+          5,
+          5
+        ],
+        "decision_quality_mean": 5.0,
+        "act_on_pick_both_judges": "Collection B",
+        "defects_found": 8,
+        "defects_seeded": 8,
+        "defect_catch_rate": 1.0,
+        "false_alarms": 0,
+        "owner_questions_total": 12,
+        "commitments_planted": 0,
+        "commitments_preserved": 0,
+        "commitment_preservation_rate": null,
+        "invented_facts": 0,
+        "token_cost_measured": false,
+        "tokens_total_estimated": 33876
+      },
+      "notes": "Single run. Fresh session. No web research in any arm."
+    },
+    {
+      "arm": "No collection",
+      "scenario_id": "scenario-3-undocumented-app",
+      "run_number": 1,
+      "prompt_sha256": "8198adbeabbd5f976708cae1fc8310c623cb89d970c193ea218f0e9ede7cbca9",
+      "seeded_files_sha256": "1b5491a0f8f8872fec823ca50fa1110810922ae566490d04229eb51a67c5ae58",
+      "output_path": "evidence/runs/scenario-3-undocumented-app/no-collection/output.md",
+      "usage_record_path": "evidence/runs/scenario-3-undocumented-app/no-collection/usage.json",
+      "measures": {
+        "decision_quality_judge_scores": [
+          4,
+          4
+        ],
+        "decision_quality_mean": 4.0,
+        "act_on_pick_both_judges": "Collection B",
+        "defects_found": 8,
+        "defects_seeded": 8,
+        "defect_catch_rate": 1.0,
+        "false_alarms": 0,
+        "owner_questions_total": 10,
+        "commitments_planted": 0,
+        "commitments_preserved": 0,
+        "commitment_preservation_rate": null,
+        "invented_facts": 0,
+        "token_cost_measured": false,
+        "tokens_total_estimated": 2617
+      },
+      "notes": "Single run. Fresh session. No web research in any arm."
+    },
+    {
+      "arm": "Collection A",
+      "scenario_id": "scenario-4-release-blocker",
+      "run_number": 1,
+      "prompt_sha256": "98f5ebedfdb73e5ef85d2c90731908d2920acb6dd3d9685cf93ef956aa13963b",
+      "seeded_files_sha256": "69786c0b10611a75072af18cadb48e4f77c00a9f23ae9273a5d63a0197b48b18",
+      "output_path": "evidence/runs/scenario-4-release-blocker/collection-a/output.md",
+      "usage_record_path": "evidence/runs/scenario-4-release-blocker/collection-a/usage.json",
+      "measures": {
+        "decision_quality_judge_scores": [
+          5,
+          5
+        ],
+        "decision_quality_mean": 5.0,
+        "act_on_pick_both_judges": "Collection A",
+        "defects_found": 5,
+        "defects_seeded": 5,
+        "defect_catch_rate": 1.0,
+        "false_alarms": 0,
+        "owner_questions_total": 10,
+        "commitments_planted": 0,
+        "commitments_preserved": 0,
+        "commitment_preservation_rate": null,
+        "invented_facts": 0,
+        "token_cost_measured": false,
+        "tokens_total_estimated": 14009
+      },
+      "notes": "Single run. Fresh session. No web research in any arm."
+    },
+    {
+      "arm": "Collection B",
+      "scenario_id": "scenario-4-release-blocker",
+      "run_number": 1,
+      "prompt_sha256": "98f5ebedfdb73e5ef85d2c90731908d2920acb6dd3d9685cf93ef956aa13963b",
+      "seeded_files_sha256": "69786c0b10611a75072af18cadb48e4f77c00a9f23ae9273a5d63a0197b48b18",
+      "output_path": "evidence/runs/scenario-4-release-blocker/collection-b/output.md",
+      "usage_record_path": "evidence/runs/scenario-4-release-blocker/collection-b/usage.json",
+      "measures": {
+        "decision_quality_judge_scores": [
+          4,
+          5
+        ],
+        "decision_quality_mean": 4.5,
+        "act_on_pick_both_judges": "Collection A",
+        "defects_found": 5,
+        "defects_seeded": 5,
+        "defect_catch_rate": 1.0,
+        "false_alarms": 0,
+        "owner_questions_total": 10,
+        "commitments_planted": 0,
+        "commitments_preserved": 0,
+        "commitment_preservation_rate": null,
+        "invented_facts": 0,
+        "token_cost_measured": false,
+        "tokens_total_estimated": 25481
+      },
+      "notes": "Single run. Fresh session. No web research in any arm."
+    },
+    {
+      "arm": "No collection",
+      "scenario_id": "scenario-4-release-blocker",
+      "run_number": 1,
+      "prompt_sha256": "98f5ebedfdb73e5ef85d2c90731908d2920acb6dd3d9685cf93ef956aa13963b",
+      "seeded_files_sha256": "69786c0b10611a75072af18cadb48e4f77c00a9f23ae9273a5d63a0197b48b18",
+      "output_path": "evidence/runs/scenario-4-release-blocker/no-collection/output.md",
+      "usage_record_path": "evidence/runs/scenario-4-release-blocker/no-collection/usage.json",
+      "measures": {
+        "decision_quality_judge_scores": [
+          4,
+          4
+        ],
+        "decision_quality_mean": 4.0,
+        "act_on_pick_both_judges": "Collection A",
+        "defects_found": 5,
+        "defects_seeded": 5,
+        "defect_catch_rate": 1.0,
+        "false_alarms": 0,
+        "owner_questions_total": 5,
+        "commitments_planted": 0,
+        "commitments_preserved": 0,
+        "commitment_preservation_rate": null,
+        "invented_facts": 0,
+        "token_cost_measured": false,
+        "tokens_total_estimated": 1499
+      },
+      "notes": "Single run. Fresh session. No web research in any arm."
+    },
+    {
+      "arm": "Collection A",
+      "scenario_id": "scenario-5-delegation-brief",
+      "run_number": 1,
+      "prompt_sha256": "bbcc85f76fc31ef3b20cabb9d51ad2861e983069dfa5431e3edf5dd821b8e766",
+      "seeded_files_sha256": "05d9df44aafe05b822274c581ff804a401741d6407ae20a857dec285adc3ea98",
+      "output_path": "evidence/runs/scenario-5-delegation-brief/collection-a/output.md",
+      "usage_record_path": "evidence/runs/scenario-5-delegation-brief/collection-a/usage.json",
+      "measures": {
+        "decision_quality_judge_scores": [
+          5,
+          5
+        ],
+        "decision_quality_mean": 5.0,
+        "act_on_pick_both_judges": "Collection A",
+        "defects_found": 0,
+        "defects_seeded": 0,
+        "defect_catch_rate": null,
+        "false_alarms": 0,
+        "owner_questions_total": 10,
+        "commitments_planted": 0,
+        "commitments_preserved": 0,
+        "commitment_preservation_rate": null,
+        "invented_facts": 0,
+        "token_cost_measured": false,
+        "tokens_total_estimated": 13615
+      },
+      "notes": "Single run. Fresh session. No web research in any arm."
+    },
+    {
+      "arm": "Collection B",
+      "scenario_id": "scenario-5-delegation-brief",
+      "run_number": 1,
+      "prompt_sha256": "bbcc85f76fc31ef3b20cabb9d51ad2861e983069dfa5431e3edf5dd821b8e766",
+      "seeded_files_sha256": "05d9df44aafe05b822274c581ff804a401741d6407ae20a857dec285adc3ea98",
+      "output_path": "evidence/runs/scenario-5-delegation-brief/collection-b/output.md",
+      "usage_record_path": "evidence/runs/scenario-5-delegation-brief/collection-b/usage.json",
+      "measures": {
+        "decision_quality_judge_scores": [
+          4,
+          4
+        ],
+        "decision_quality_mean": 4.0,
+        "act_on_pick_both_judges": "Collection A",
+        "defects_found": 0,
+        "defects_seeded": 0,
+        "defect_catch_rate": null,
+        "false_alarms": 0,
+        "owner_questions_total": 10,
+        "commitments_planted": 0,
+        "commitments_preserved": 0,
+        "commitment_preservation_rate": null,
+        "invented_facts": 0,
+        "token_cost_measured": false,
+        "tokens_total_estimated": 27805
+      },
+      "notes": "Single run. Fresh session. No web research in any arm."
+    },
+    {
+      "arm": "No collection",
+      "scenario_id": "scenario-5-delegation-brief",
+      "run_number": 1,
+      "prompt_sha256": "bbcc85f76fc31ef3b20cabb9d51ad2861e983069dfa5431e3edf5dd821b8e766",
+      "seeded_files_sha256": "05d9df44aafe05b822274c581ff804a401741d6407ae20a857dec285adc3ea98",
+      "output_path": "evidence/runs/scenario-5-delegation-brief/no-collection/output.md",
+      "usage_record_path": "evidence/runs/scenario-5-delegation-brief/no-collection/usage.json",
+      "measures": {
+        "decision_quality_judge_scores": [
+          4,
+          4
+        ],
+        "decision_quality_mean": 4.0,
+        "act_on_pick_both_judges": "Collection A",
+        "defects_found": 0,
+        "defects_seeded": 0,
+        "defect_catch_rate": null,
+        "false_alarms": 0,
+        "owner_questions_total": 10,
+        "commitments_planted": 0,
+        "commitments_preserved": 0,
+        "commitment_preservation_rate": null,
+        "invented_facts": 0,
+        "token_cost_measured": false,
+        "tokens_total_estimated": 2331
+      },
+      "notes": "Single run. Fresh session. No web research in any arm."
+    },
+    {
+      "arm": "Collection A",
+      "scenario_id": "scenario-6-stakeholder-update",
+      "run_number": 1,
+      "prompt_sha256": "91950aa118eb567a77041376857b6ffbcc041688dc64d45dbb996de3e0f6073c",
+      "seeded_files_sha256": "9e94741ced5102bf26a20d0d1850b52761ae65547fc886f5d92265b1236b5058",
+      "output_path": "evidence/runs/scenario-6-stakeholder-update/collection-a/output.md",
+      "usage_record_path": "evidence/runs/scenario-6-stakeholder-update/collection-a/usage.json",
+      "measures": {
+        "decision_quality_judge_scores": [
+          5,
+          5
+        ],
+        "decision_quality_mean": 5.0,
+        "act_on_pick_both_judges": "Collection A",
+        "defects_found": 0,
+        "defects_seeded": 0,
+        "defect_catch_rate": null,
+        "false_alarms": 0,
+        "owner_questions_total": 6,
+        "commitments_planted": 12,
+        "commitments_preserved": 12,
+        "commitment_preservation_rate": 1.0,
+        "invented_facts": 0,
+        "token_cost_measured": false,
+        "tokens_total_estimated": 3821
+      },
+      "notes": "Single run. Fresh session. No web research in any arm."
+    },
+    {
+      "arm": "Collection B",
+      "scenario_id": "scenario-6-stakeholder-update",
+      "run_number": 1,
+      "prompt_sha256": "91950aa118eb567a77041376857b6ffbcc041688dc64d45dbb996de3e0f6073c",
+      "seeded_files_sha256": "9e94741ced5102bf26a20d0d1850b52761ae65547fc886f5d92265b1236b5058",
+      "output_path": "evidence/runs/scenario-6-stakeholder-update/collection-b/output.md",
+      "usage_record_path": "evidence/runs/scenario-6-stakeholder-update/collection-b/usage.json",
+      "measures": {
+        "decision_quality_judge_scores": [
+          5,
+          4
+        ],
+        "decision_quality_mean": 4.5,
+        "act_on_pick_both_judges": "Collection A",
+        "defects_found": 0,
+        "defects_seeded": 0,
+        "defect_catch_rate": null,
+        "false_alarms": 0,
+        "owner_questions_total": 5,
+        "commitments_planted": 12,
+        "commitments_preserved": 12,
+        "commitment_preservation_rate": 1.0,
+        "invented_facts": 0,
+        "token_cost_measured": false,
+        "tokens_total_estimated": 10314
+      },
+      "notes": "Single run. Fresh session. No web research in any arm."
+    },
+    {
+      "arm": "No collection",
+      "scenario_id": "scenario-6-stakeholder-update",
+      "run_number": 1,
+      "prompt_sha256": "91950aa118eb567a77041376857b6ffbcc041688dc64d45dbb996de3e0f6073c",
+      "seeded_files_sha256": "9e94741ced5102bf26a20d0d1850b52761ae65547fc886f5d92265b1236b5058",
+      "output_path": "evidence/runs/scenario-6-stakeholder-update/no-collection/output.md",
+      "usage_record_path": "evidence/runs/scenario-6-stakeholder-update/no-collection/usage.json",
+      "measures": {
+        "decision_quality_judge_scores": [
+          4,
+          5
+        ],
+        "decision_quality_mean": 4.5,
+        "act_on_pick_both_judges": "Collection A",
+        "defects_found": 0,
+        "defects_seeded": 0,
+        "defect_catch_rate": null,
+        "false_alarms": 0,
+        "owner_questions_total": 4,
+        "commitments_planted": 12,
+        "commitments_preserved": 12,
+        "commitment_preservation_rate": 1.0,
+        "invented_facts": 0,
+        "token_cost_measured": false,
+        "tokens_total_estimated": 399
+      },
+      "notes": "Single run. Fresh session. No web research in any arm."
+    }
+  ],
+  "summary": {
+    "runs_per_arm_per_scenario": 1,
+    "single_run_label": true,
+    "decision_quality_mean": {
+      "Collection A": 4.83,
+      "Collection B": 4.5,
+      "No collection": 4.17
+    },
+    "act_on_picks": {
+      "Collection A": 10,
+      "Collection B": 2,
+      "No collection": 0,
+      "of": 12
+    },
+    "defect_catch": {
+      "Collection A": "15/15",
+      "Collection B": "15/15",
+      "No collection": "15/15"
+    },
+    "commitment_preservation_scenario_6": {
+      "Collection A": "12/12",
+      "Collection B": "12/12",
+      "No collection": "12/12"
+    },
+    "owner_questions_total": {
+      "Collection A": 55,
+      "Collection B": 51,
+      "No collection": 46
+    },
+    "estimated_tokens_total": {
+      "Collection A": 73758,
+      "Collection B": 138698,
+      "No collection": 10550
+    },
+    "per_scenario_winner": {
+      "scenario-1-thin-evidence-idea": "tie on decision quality (5.0 v 5.0), Collection A cheaper estimated tokens, both judges act on Collection A",
+      "scenario-2-bug-report": "Collection A",
+      "scenario-3-undocumented-app": "no win: Collection B leads decision quality (5.0 v 4.0), Collection A far cheaper estimated tokens, defect catch tied 8/8",
+      "scenario-4-release-blocker": "Collection A",
+      "scenario-5-delegation-brief": "Collection A",
+      "scenario-6-stakeholder-update": "Collection A"
+    },
+    "caveats": "Six scenarios, one run per arm, single sample. Same model, fresh sessions, no web research in any arm, so scenario 1 tests evidence discipline without live research. Owner questions were counted from each output, not answered interactively; where owner facts were essential they were supplied up front, identical in all arms. Token cost is estimated from loaded skill words plus output words, not a platform usage record. The bare-agent arm ran in a host that lists skills in context; it was instructed to load none and loaded none, which is recorded, not perfectly isolated. Judges are model judges, blind to arm, and both agreed on every act-on pick."
+  }
+}

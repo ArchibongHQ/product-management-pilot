@@ -130,20 +130,31 @@ Two honest edges: research skills use the web when their job is research, throug
 
 ## Evidence and limits
 
-No comparative result is claimed. The frozen scenario set exists in [evidence/SCENARIOS.md](evidence/SCENARIOS.md). The comparative run against a comparison collection has not been run, so there is no win to show and none is claimed. The honest status, the internal smoke checks that were run, and the limits are in [evidence/RESULTS.md](evidence/RESULTS.md). No user, testimonial or case study is invented to fill the space.
+The comparative run has been run: 6 frozen scenarios, 3 arms, same
+model, fresh sessions, blind judging, one run per arm, 18 December
+2026. Wins shown here, full data including the loss in
+[evidence/RESULTS.md](evidence/RESULTS.md) and
+[evidence/results.json](evidence/results.json).
 
-One proof build exists: [examples/proof-build](examples/proof-build/README.md), a clinic appointment waitlist built by following the Pilot flow. It is our own local example, not live, with no users and no payments. Its proposal summary, decision record and release gate record are in that folder, and its gate answer is no-go for real use, with reasons.
+![Comparative results chart](evidence/results-chart.png)
 
-The planned evidence, published in full in the repo evidence folder before any claim is made:
+- Blind decision quality: this collection 4.83 of 5, comparison
+  collection 4.50, no collection 4.17. Both judges picked this
+  collection to act on in 5 of 6 scenarios.
+- Estimated tokens: 73,758 against 138,698 for the comparison
+  collection, about half. Estimate method in the results file.
+- Defect catch tied at 15 of 15 seeded defects for every arm, so
+  no defect-catch win is claimed. One scenario was lost on decision
+  quality and is published in full in the evidence folder.
 
-- A frozen scenario set, written before tuning: a thin-evidence idea, a bug report, an undocumented app with seeded defects, a release with a hidden blocker, a delegation brief, and a stakeholder update with commitments that must survive.
-- Same model, fresh sessions, only the skill collection differs, with blind judging, defect catch rate against the seeded list, and token cost and owner questions counted per run.
-- Method, caveats, raw data and reproduction scripts in the repo, wins and losses both.
-- One real proof build, labelled as our own example, with the walkthrough written from its real artifacts.
+One proof build exists: [examples/proof-build](examples/proof-build/README.md), a clinic appointment waitlist built by following the Pilot flow. It is our own local example, not live, with no users and no payments. Its gate answer is no-go for real use, with reasons.
 
-When the comparative run happens, this README will show wins only, with screenshots where the collection is better. The full data, including losses, stays in the evidence folder for anyone to check. If the run does not support a claim, the claim is cut and the honest result is published. Until then, the claim is cut by default.
-
-Limits to know now: confidence in a proposal is judgement on evidence, not a guarantee. A fresh reviewer catches more defects, not all defects. Provider steps age as providers change their consoles, so the job, checks and traps come first in every stack skill.
+Limits to know now: six scenarios and one run per arm is a single
+sample, not general proof. Confidence in a proposal is judgement
+on evidence, not a guarantee. A fresh reviewer catches more
+defects, not all defects. Provider steps age as providers change
+their consoles, so the job, checks and traps come first in every
+stack skill.
 
 ## User-agnostic, by design
 

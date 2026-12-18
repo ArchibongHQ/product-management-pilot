@@ -1,0 +1,5 @@
+{
+  "estimated_tokens_total": 15110,
+  "measured": false,
+  "method": "round((loaded skill words + output words) x 1.33) + always-carried description estimate (Collection A 1081, Collection B 2350, No collection 0). Estimate, not a platform usage record."
+}

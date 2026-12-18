@@ -4,6 +4,14 @@ All notable changes to this collection are recorded here. Versions
 follow semantic versioning: MAJOR for breaking changes, MINOR for
 new skills or packs, PATCH for fixes and wording.
 
+## 0.1.1
+
+Comparative evidence run published: 6 frozen scenarios, 3 arms,
+blind judging, raw data and seeded fixtures in the evidence
+folder. Decision quality and estimated token wins claimed narrowly
+in the README with a chart. Defect catch tied, no win claimed
+there. One scenario loss published in full.
+
 ## 0.1.0
 
 First public release. Six packs, 38 skills, the tools folder with
