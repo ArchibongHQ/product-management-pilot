@@ -7,7 +7,7 @@ lives in `docs/SPEC.md`, the skills and the evidence folder.
 
 ## Project overview
 
-An agent skill collection: 38 skills in 6 packs, plus scripts. It
+An agent skill collection: 44 skills in 7 packs, plus scripts. It
 helps product managers and founders who ship with coding agents
 decide what to build, build it, have a fresh agent review it, and
 release it to paying users. Public repo, MIT licence.
@@ -39,7 +39,7 @@ release it to paying users. Public repo, MIT licence.
 ## Layout
 
 ```text
-.claude-plugin/marketplace.json   marketplace listing the 6 packs
+.claude-plugin/marketplace.json   marketplace listing the 7 packs
 product/ ai-shipping/ agent-teams/
 agent-harness/ app-stack/ product-writing/
   .claude-plugin/plugin.json      pack manifest
@@ -75,7 +75,7 @@ The language record is `docs/PARITY.md`.
   when to use it, and what it is not for.
 - Four manual skills only: start-here, ship-check, handover, retro.
   They carry `disable-model-invocation: true` and say manual only
-  in plain words. The other 34 may start on their own.
+  in plain words. The other 40 may start on their own.
 - Always-carried description cost stays at or below the cap in
   `docs/SPEC.md`. Cut descriptions, never raise the cap silently.
 - A skill's full text loads only when it runs. Detail goes in
@@ -132,7 +132,7 @@ Before anything is called done:
 1. Validator passes. Doctor passes on a clean install.
 2. Full test suite green, seeded defects caught, clean fixtures
    untouched. No affected-tests-only proof presented as full.
-3. All 38 skills load in Claude Code and Codex from the marketplace,
+3. All 44 skills load in Claude Code and Codex from the marketplace,
    and by copied folder in one other agent.
 4. Fresh-user proof: a fresh user on a different agent, operating
    system and stack installs from the release and completes the

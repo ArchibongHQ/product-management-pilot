@@ -57,6 +57,15 @@
       "interface": {
         "displayName": "Product Writing"
       }
+    },
+    {
+      "name": "pm-core",
+      "source": {
+        "path": "./pm-core"
+      },
+      "interface": {
+        "displayName": "PM Core"
+      }
     }
   ]
 }

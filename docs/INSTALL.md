@@ -1,6 +1,6 @@
 # Install Product Management Pilot
 
-Pick the path for your agent. Every path installs the same 6 packs and 38 skills. You can install one pack or all six. Start with `product` and `ai-shipping` if you are not sure. If you only have an idea and no code yet, install `product` alone first.
+Pick the path for your agent. Every path installs the same 7 packs and 44 skills. You can install one pack or all seven. Start with `product` and `ai-shipping` if you are not sure. If you only have an idea and no code yet, install `product` alone first.
 
 Whoever you are, this works the same: any product manager, founder, designer or owner of a small business or practice, any industry, country, currency and team size, on Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Copilot, Windsurf, or any agent that reads SKILL.md folders, on any operating system and any stack. The hosted and self-hosted profiles in the app-stack pack are starting points, not a required stack. You bring your own accounts and keys, and you enter keys where a skill says, never in chat. Nothing phones home. There is no telemetry and no account with us. Config lives in your own repository, and every default is documented and changeable.
 
@@ -91,7 +91,7 @@ Common skills directories: `.claude/skills/` in a project or `~/.claude/skills/`
 | A bug | `Use start-here. Users report this bug: [what happens, what should happen, how to trigger it].` |
 | No idea where things stand | `Use start-here. I do not know where this product stands. Read the repo and tell me what is done, what is risky, and what the next step is.` |
 
-Four skills start only when you start them: `start-here`, `ship-check`, `handover` and `retro`. The other 34 start on their own when the work matches. If a skill starts when you did not want it, say so in the session and check the trigger-collision report below.
+Four skills start only when you start them: `start-here`, `ship-check`, `handover` and `retro`. The other 40 start on their own when the work matches. If a skill starts when you did not want it, say so in the session and check the trigger-collision report below.
 
 ## Doctor check
 
