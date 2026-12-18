@@ -19,7 +19,11 @@ The stakeholder update improved, quality 3.17 to 4.00 and owner
 questions 15 to 0, but stayed below the comparison collection
 at 4.67. The bar set in advance for closing issue #24 was
 missed on that leg, so issue #24 stays open. The README claim
-is cut to rounds 2 and 3 combined. No skill changes. In-person
+is cut to rounds 2 and 3 combined. No skill changes. The
+fresh-install checker now allows the repository slug in the
+README as an owner spot for the handle only, which fixes the
+fresh-install CI jobs that went red after the v0.3.2 release.
+In-person
 fresh-user proof on Windows or macOS (issue #8) still needs a
 person.
 
