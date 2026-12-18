@@ -1,7 +1,7 @@
 {
   "metadata": {
     "description": "Agent skills to decide what to build, build it, have a fresh agent review it, and release it to paying users.",
-    "version": "0.3.1"
+    "version": "0.3.2"
   },
   "name": "product-management-pilot",
   "owner": {
@@ -92,7 +92,7 @@
     {
       "name": "pm-core",
       "source": "./pm-core",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "description": "Core product management: discovery, prioritisation, metrics, experiments, roadmap, and go-to-market, each tied to evidence and owner decisions.",
       "license": "MIT",
       "keywords": [

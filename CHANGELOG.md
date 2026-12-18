@@ -4,6 +4,19 @@ All notable changes to this collection are recorded here. Versions
 follow semantic versioning: MAJOR for breaking changes, MINOR for
 new skills or packs, PATCH for fixes and wording.
 
+## 0.3.2
+
+Owner questions capped at three. Fifteen question-heavy skills now
+ask at most three owner questions, batch the rest with defaults,
+and carry assumptions in sendable drafts instead of blocking on
+questions. The ship-report checker enforces the cap. CI now proves
+a fresh install from the published release zip by the documented
+copy route on Windows, macOS and Ubuntu, with a checker for the
+copied install. README brought to the master template standard.
+Open limits stay open: the stakeholder-update loss from evidence
+round 2 (issue #24) is not yet retested, and in-person fresh-user
+proof on Windows or macOS (issue #8) still needs a person.
+
 ## 0.3.1
 
 Evidence round 2 published: original 6 scenarios at 3 reruns per
