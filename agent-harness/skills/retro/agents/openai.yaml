@@ -1,0 +1,10 @@
+interface:
+  display_name: "Retro"
+  short_description: "Review what worked, what failed, and what to change."
+  default_prompt: "Use retro. Compare what we planned with what happened, name the causes, and propose rule changes with evidence."
+policy:
+  allow_implicit_invocation: false
+# Manual invocation only. The owner starts this skill by name.
+# Shape note: see PARITY.md. Field names follow the common agent file
+# shape for hosts that read agents/openai.yaml. Confirm against your
+# host version before you rely on a field.

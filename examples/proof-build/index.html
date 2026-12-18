@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clinic appointment waitlist (local example)</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:44rem;margin:2rem auto;padding:0 1rem;line-height:1.5;color:#17202a;background:#fff}
+label{display:block;margin:.6rem 0 .2rem;font-weight:600}
+input,select,button{font:inherit;padding:.45rem .6rem}
+button{cursor:pointer;margin:.4rem .4rem .4rem 0}
+.note{background:#eef4fb;border:1px solid #b9d2ee;padding:.7rem 1rem;border-radius:.5rem}
+li{margin:.35rem 0}
+:focus-visible{outline:3px solid #2e96ff;outline-offset:2px}
+</style>
+</head>
+<body>
+<h1>Clinic appointment waitlist</h1>
+<p class="note">Local example only. This page is not live, takes no payments,
+and stores nothing outside this browser tab. The clinic, the people and the
+prices below are sample data. Example setting: a dental clinic in Toronto,
+prices in Canadian dollars. A cancelled hygiene visit in this example is
+listed at CAD 145, paid at the clinic if the visit happens.</p>
+
+<form id="join">
+<label for="name">Name</label>
+<input id="name" required autocomplete="name">
+<label for="contact">Phone or email</label>
+<input id="contact" required autocomplete="email">
+<label for="service">Service</label>
+<select id="service">
+<option value="hygiene">Hygiene</option>
+<option value="checkup">Checkup</option>
+<option value="repair">Repair</option>
+</select>
+<label for="urgency">Urgency</label>
+<select id="urgency">
+<option value="routine">Routine</option>
+<option value="soon">Soon</option>
+<option value="urgent">Urgent</option>
+</select>
+<div><button type="submit">Join the waitlist</button></div>
+</form>
+<p id="message" role="status"></p>
+<h2>Waiting now, in offer order</h2>
+<ol id="list"></ol>
+<button id="offer" type="button">Offer a hygiene slot to the next match</button>
+<p id="offer-result" role="status"></p>
+
+<script>
+// WAITLIST-LOGIC-START
+"use strict";
+var URGENCY_POINTS = { routine: 0, soon: 10, urgent: 25 };
+function normalizeContact(contact) {
+  return String(contact || "").trim().toLowerCase();
+}
+function priorityScore(entry, today) {
+  var waited = Math.max(0, Math.floor((today - entry.joinedAt) / 86400000));
+  return (URGENCY_POINTS[entry.urgency] || 0) + waited;
+}
+function addEntry(list, entry) {
+  var name = String(entry.name || "").trim();
+  var contact = normalizeContact(entry.contact);
+  if (!name || !contact) return { ok: false, reason: "name and contact are required" };
+  var duplicate = list.some(function (e) {
+    return e.contact === contact && e.service === entry.service && e.status === "waiting";
+  });
+  if (duplicate) return { ok: false, reason: "already waiting for this service" };
+  var saved = { name: name, contact: contact, service: entry.service,
+    urgency: entry.urgency, joinedAt: entry.joinedAt, status: "waiting" };
+  list.push(saved);
+  return { ok: true, entry: saved };
+}
+function offerOrder(list, today) {
+  return list.filter(function (e) { return e.status === "waiting"; })
+    .slice()
+    .sort(function (a, b) {
+      var diff = priorityScore(b, today) - priorityScore(a, today);
+      return diff !== 0 ? diff : a.joinedAt - b.joinedAt;
+    });
+}
+function offerSlot(list, service, today) {
+  var next = offerOrder(list, today).filter(function (e) { return e.service === service; })[0];
+  if (!next) return { ok: false, reason: "no one is waiting for this service" };
+  next.status = "offered";
+  return { ok: true, entry: next };
+}
+function answerOffer(entry, accepted) {
+  if (!entry || entry.status !== "offered") return { ok: false, reason: "no open offer" };
+  entry.status = accepted ? "booked" : "waiting";
+  return { ok: true, entry: entry };
+}
+// WAITLIST-LOGIC-END
+
+if (typeof document !== "undefined") {
+  var day = 86400000, now = Date.now();
+  var entries = [];
+  // Sample data, labelled as such. Not real people.
+  addEntry(entries, { name: "Sample patient A", contact: "a@example.ca", service: "hygiene", urgency: "routine", joinedAt: now - 6 * day });
+  addEntry(entries, { name: "Sample patient B", contact: "b@example.ca", service: "hygiene", urgency: "urgent", joinedAt: now - 1 * day });
+  addEntry(entries, { name: "Sample patient C", contact: "c@example.ca", service: "checkup", urgency: "soon", joinedAt: now - 3 * day });
+  var listEl = document.getElementById("list");
+  function render() {
+    listEl.innerHTML = "";
+    offerOrder(entries, Date.now()).forEach(function (e) {
+      var li = document.createElement("li");
+      li.textContent = e.name + ", " + e.service + ", " + e.urgency +
+        ", score " + priorityScore(e, Date.now());
+      listEl.appendChild(li);
+    });
+  }
+  document.getElementById("join").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var result = addEntry(entries, {
+      name: document.getElementById("name").value,
+      contact: document.getElementById("contact").value,
+      service: document.getElementById("service").value,
+      urgency: document.getElementById("urgency").value,
+      joinedAt: Date.now()
+    });
+    document.getElementById("message").textContent = result.ok
+      ? "Added. You are on the waitlist for " + result.entry.service + "."
+      : "Not added: " + result.reason + ".";
+    render();
+  });
+  document.getElementById("offer").addEventListener("click", function () {
+    var result = offerSlot(entries, "hygiene", Date.now());
+    document.getElementById("offer-result").textContent = result.ok
+      ? "Slot offered to " + result.entry.name + ". In a real product the clinic would now contact them and wait for a reply."
+      : "No offer made: " + result.reason + ".";
+    render();
+  });
+  render();
+}
+</script>
+</body>
+</html>

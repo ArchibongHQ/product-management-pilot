@@ -1,0 +1,70 @@
+{
+  "arms": [
+    "Collection A",
+    "Collection B",
+    "No collection"
+  ],
+  "frozen_date": "YYYY-MM-DD",
+  "judges": [
+    {
+      "conflicts": "none, or name them",
+      "date": "YYYY-MM-DD",
+      "id": "judge-1",
+      "role": "who judged, no arm knowledge"
+    }
+  ],
+  "model": {
+    "host_agent": "record the host agent and version",
+    "name": "record the exact model name",
+    "tools_available": [
+      "list every tool all arms could use"
+    ],
+    "version": "record the exact model version",
+    "web_research": "all arms or no arms, state which"
+  },
+  "run_date": "YYYY-MM-DD",
+  "runs": [
+    {
+      "arm": "Collection A",
+      "measures": {
+        "act_on_pick": "which blind output the judge would act on, per judge",
+        "commitment_preservation_rate": null,
+        "commitments_planted": 0,
+        "commitments_preserved": 0,
+        "decision_quality_judge_scores": [
+          null,
+          null
+        ],
+        "decision_quality_median": null,
+        "defect_catch_rate": null,
+        "defects_found": 0,
+        "defects_seeded": 0,
+        "false_alarms": 0,
+        "owner_questions_answerable": 0,
+        "owner_questions_total": 0,
+        "owner_questions_unanswerable": 0,
+        "token_cost_measured": false,
+        "tokens_input": null,
+        "tokens_output": null,
+        "tokens_total": null
+      },
+      "notes": "anything a reader needs to judge this run fairly",
+      "output_path": "evidence/runs/scenario-1/collection-a/run-1/output.md",
+      "prompt_sha256": "hash of the exact prompt sent",
+      "run_number": 1,
+      "scenario_id": "scenario-1-thin-evidence-idea",
+      "seeded_files_sha256": "hash of the seeded files, or null",
+      "transcript_path": "evidence/runs/scenario-1/collection-a/run-1/transcript.md",
+      "usage_record_path": "evidence/runs/scenario-1/collection-a/run-1/usage.json"
+    }
+  ],
+  "scenario_set_version": "1.0.0",
+  "summary": {
+    "caveats": "copy the caveats that apply to this run, in plain words",
+    "per_scenario_winner": {
+      "scenario-1-thin-evidence-idea": "Collection A, Collection B, No collection, or tie, with the rule from SCENARIOS.md"
+    },
+    "runs_per_arm_per_scenario": 1,
+    "single_run_label": true
+  }
+}

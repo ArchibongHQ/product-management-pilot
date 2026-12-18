@@ -1,0 +1,10 @@
+interface:
+  display_name: "Start Here"
+  short_description: "Start a product idea with research, screens, and open decisions."
+  default_prompt: "Use start-here. Research first, show me clickable key screens on labelled sample data, and list open decisions with a recommendation each."
+policy:
+  allow_implicit_invocation: false
+# Manual invocation only. The owner starts this skill by name.
+# Shape note: see PARITY.md. Field names follow the common agent file
+# shape for hosts that read agents/openai.yaml. Confirm against your
+# host version before you rely on a field.

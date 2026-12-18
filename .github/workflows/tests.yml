@@ -1,0 +1,41 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Unit tests
+        run: python3 -m unittest discover -s tools/tests
+      - name: Validate collection and prose scan
+        run: python3 tools/validate.py . --ban-dashes
+      - name: Token cost within cap
+        run: python3 tools/token_cost.py .
+      - name: Doctor
+        run: python3 tools/doctor.py .
+      - name: Trigger collisions
+        run: python3 tools/trigger_collisions.py product ai-shipping agent-teams agent-harness app-stack product-writing
+      - name: Node syntax checks
+        run: |
+          for f in $(find . -name '*.mjs' -o -name '*.cjs' | sort); do
+            echo "node --check $f"
+            node --check "$f"
+          done
+      - name: Owner page test
+        run: node agent-harness/skills/flight-deck/tools/test_owner_page.cjs
+      - name: Proof build check
+        run: node examples/proof-build/test_waitlist.cjs
