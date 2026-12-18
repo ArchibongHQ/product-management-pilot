@@ -148,7 +148,7 @@ has failed, however complete it is.
 1. Verdict in the first lines: ready to sign, not ready, or ready
    with named risks, plus the one line that says why. Name the
    build checked and the time.
-2. Decisions for the owner, next, at most five. Each decision in
+2. Decisions for the owner, next, at most three. Each decision in
    plain words, your recommendation, and the default that applies
    if the owner stays silent. If there are no decisions, say so.
 3. Blockers as a short table or list. Every critical or high
@@ -158,9 +158,11 @@ has failed, however complete it is.
 4. Findings by severity and certainty (observed, inferred or
    unknown), each with where it is. Unknowns that could change
    the verdict are their own short list.
-5. Owner questions last, batched, at most five, each with its
-   default. Unknowns with a safe default are stated as defaults
-   applied, not asked as questions.
+5. Owner questions last, batched in one list, at most three in
+   the whole report, each naming the decision it changes and
+   its default. No question appears before the decisions or
+   interleaved with findings. Unknowns with a safe default are
+   stated as defaults applied, not asked as questions.
 6. Appendix, only if needed: skills loaded with the evidence that
    called for each, skills not loaded with their triggers, one
    line per step (done with evidence, failed, not checked),
@@ -172,7 +174,8 @@ under 1,500 for a release check. Detail that does not change a
 decision goes in the appendix or a linked record, compressed.
 Run tools/check_ship_report.py on the draft where the tools are
 installed; it enforces verdict first, decisions before findings,
-fix and test on blockers, and the question budget.
+fix and test on blockers, and the owner question cap counted
+wherever a question appears.
 
 ## Owner effort: ask less, decide more
 
