@@ -27,7 +27,9 @@ Where this file gives a default, the user sample, style guide and chosen profile
 - Marketing or sales copy, where persuasion leads.
 - General rewriting for style with no facts at stake.
 - Legal text. Drafts for legal review are labelled as drafts, and a qualified reviewer decides. This skill is not legal advice.
-- The source does not exist yet. Interview first, write second.
+- The source does not exist yet and the ledger cannot support
+  any sendable draft at all. Interview first in that case only.
+  Otherwise draft with stated assumptions, below.
 
 ## Voice: the user leads
 
@@ -38,7 +40,7 @@ Collect voice before drafting, in this order of authority:
 3. The chosen style profile, below.
 4. Plain, short, direct sentences as the fallback when nothing else exists. Say that fallback was used, so the user can replace it.
 
-Ask for a sample or guide once, at the start. If the user has neither, offer the profiles and let them pick or edit one.
+Do not ask the owner to pick a sample, guide or profile. Use what the record holds. If it holds none, pick the profile mapped to the audience, or the plain profile when none is mapped, state which one shaped the draft, and write. The owner can swap it in one line.
 Never correct a user habit that carries their voice, such as a favourite phrase, a spelling variant, or a punctuation pattern their readers know, unless it changes meaning or breaks their own guide.
 Facts and commitments are never bent to fit voice. If voice and fact conflict, fact wins and the conflict is flagged.
 
@@ -56,7 +58,7 @@ Profiles are starting points the user configures, not rules. Four ship as defaul
 A user may rename, edit, merge or delete profiles, and add their own, for example one per audience or language.
 Profiles and any style guide live in the user repository, for example under a docs or config folder the user chooses, so the whole team shares one source and updates travel with the product.
 This skill reads that config at the start of a run. It never writes config back without the user approving the change.
-If two profiles could fit, ask which audience the document is for, then use the profile mapped to that audience.
+If two profiles could fit, use the profile mapped to the document audience, or the plain profile when none is mapped, and state the choice. Do not ask.
 
 ### Voice check
 
@@ -81,7 +83,7 @@ Before drafting, list every fact the document may use:
 - Unknowns: what nobody has confirmed, marked as unknown.
 
 Each ledger line points to its source: a file, a ticket, a message, a measurement, or the owner words.
-A fact with no source does not enter the ledger. It becomes a question, not a sentence.
+A fact with no source does not enter the ledger as a fact. It becomes a stated assumption applied in the draft and listed after the divider, or it stays out. It becomes a stop-and-ask only when it would change a commitment, number or date in the document.
 
 ## Hard rules
 
@@ -92,31 +94,42 @@ A fact with no source does not enter the ledger. It becomes a question, not a se
 - Secrets never go in a document. Name where a secret lives, never its value. Codes and passwords stay out entirely.
 - Voice never overrides fact, commitment strength, or a caveat.
 
-## Interview when thin
+## Interview only when no draft is possible
 
-When the ledger cannot support the document, ask before writing:
+Draft first, with stated assumptions, whenever the ledger can
+support any sendable draft at all. A missing fact is handled by
+an assumption applied in the draft and listed once after the
+divider, at most three, never by a question inside the document
+and never by an interview before writing.
+
+Interview before writing only when the ledger cannot support any
+sendable draft at all, for example when no source names the
+reader, the commitment, or what changed. Even then, batch at
+most three questions in one list, each naming the decision it
+changes and the default applied if the owner stays silent:
 
 - Ask about the missing fact, not about wording.
 - Offer options with a recommendation when a choice is open.
-- Ask who owns each commitment and each date.
-- Ask what must not be promised, as well as what must be said.
-- Ask which profile or sample to follow when voice is unset.
+- Ask who owns each commitment and each date, only where the
+  answer changes what the document promises.
 
-A short interview beats a polished guess.
-If the owner cannot answer yet, write the gap into the draft as an open question, clearly marked, never smoothed over.
+Voice is never an interview topic. Pick the mapped or plain
+profile and state it, as above.
 
 ## Steps
 
 1. Name the document type, reader, and the action it should cause.
 2. Load voice: style guide, sample, then profile from the user repository config.
 3. Gather source material. Build the fact ledger from it.
-4. Interview the owner on gaps that change meaning.
+4. Draft with stated assumptions on gaps. Interview only when
+   the ledger cannot support any sendable draft at all.
 5. Draft from the ledger only, in the loaded voice.
 6. Check the draft line by line against the ledger and source.
 7. Hunt the three failures: invented, strengthened, caveat dropped.
 8. Run the voice check against the sample, guide or profile.
 9. Read aloud. Fix any sentence you stumble on.
-10. Show the owner the draft with open questions marked, and name the voice source used.
+10. Show the owner the sendable draft first, assumptions after
+    the divider, and name the voice source used.
 11. Send or publish only after the owner approves commitments.
 
 ## Shapes by document type
@@ -153,9 +166,12 @@ has failed, however faithful it is.
 After the document, under a clear divider the owner can delete
 in one cut, the checking apparatus:
 
-- Open questions, at most five, each with the default applied in
-  the document. Unclear points flagged inside the document count
-  against this budget; do not flag the same point twice.
+- Assumptions applied, at most three: each missing material
+  fact listed once, phrased as the stated assumption the draft
+  already uses, not as a question. The sendable document itself
+  carries zero owner questions. Run
+  tools/check_ship_report.py --writing-package on the package
+  where the tools are installed; it enforces this cap.
 - Commitments list: each promise, owner, and date, for sign-off.
 - Fact ledger, compact: one line per fact with its source, kept
   with the draft for audit. Never repeat the document fact by
@@ -204,10 +220,15 @@ it changes the outcome:
 
 ## Stop and ask
 
-Stop and ask the owner when:
+Stop and ask the owner only when:
 
-- A needed fact has no source and the owner has not confirmed it.
-- Two sources disagree on a number, date, or commitment.
+- A missing fact would change a commitment, number or date in
+  the document. Any other missing fact becomes a stated
+  assumption after the divider, at most three.
+- Two sources disagree on a number, date, or commitment the
+  document must state.
 - The draft would promise spend, a date, or a feature unapproved.
-- Voice sources conflict, for example a sample and guide that disagree, and the choice changes tone for a sensitive reader.
 - Sending needs a payment, a one-time code, or an irreversible step. Those pause for the owner, always.
+
+Voice is never a stop-and-ask. Pick the mapped or plain profile,
+state it with the draft, and let the owner swap it in one line.
