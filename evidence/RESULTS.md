@@ -184,3 +184,58 @@ collection 4.0, both judges act on Pilot.
 
 Single sample, two scenarios, estimated tokens not counted for
 this pair. A win on decision quality only. No defect claim.
+
+## Evidence round 2, 18 December 2026, after the fixes
+
+One round, ordered after the scenario 3 loss and the owner
+question count. Fixes under test: decision-ready ship-check
+reports, owner-effort rule, defect-class hunt. Original 6
+scenarios, 3 arms, 3 reruns each (54 runs). PM core 6 frozen
+scenarios, 3 arms, 1 run each (18 runs). Same model, fresh
+sessions, no web research, two blind judges per scenario with
+outputs stripped and shuffled. Raw outputs and usage in
+`evidence/runs/round2-2026-12-18/`, aggregate in
+`evidence/results-round2.json`. Token method unchanged, estimated.
+
+Original 6, mean of 36 judge scores per arm:
+
+| Measure | Collection A | Collection B | No collection |
+| --- | ---: | ---: | ---: |
+| Blind decision quality | 4.36 | 4.19 | 4.17 |
+| Act-on picks of 36 | 23 | 8 | 5 |
+| Seeded defects caught | 45/45 | 45/45 | 42/45 |
+| Owner questions, 18 runs | 55 | 46 | 61 |
+| Estimated tokens, 18 runs | 136,210 | 271,055 | 30,629 |
+
+Scenario 3, the old loss: Collection A scored 5.0 in all three
+reruns, both judges acting on it every time, against 4.0 for
+both other arms. Old scores were 4.0, rerun 4.0, new 5.0. The
+decision-ready report shape is the change that moved it.
+
+Scenario 6 is the new loss, published in full: Collection A
+3.17 against 4.33, act-on 0 of 6, owner questions 15 against 0.
+Judges: the fact-ledger apparatus buried a sendable update.
+Commitments were preserved by every arm. The product-writing
+output shape has since been fixed to sendable first, apparatus
+after; that fix is unproven until a future round.
+
+Verdict against the bar set before the round (beat on decision
+quality, defect catch at least tied, owner questions no higher,
+tokens lower): quality yes, defect tie yes, tokens yes at about
+half, owner questions no, 55 against 46. Per run, questions fell
+from 9.2 to 3.1 for Collection A, but the comparison arm fell
+further. The bar is not fully met and no stronger claim is made.
+
+PM core 6, 1 run per arm, mean of 12 judge scores: Collection A
+4.75, Collection B 4.50, no collection 4.08. Act-on 8, 3 and 1
+of 12. Estimated tokens 39,310 against 63,483. Owner questions
+19 against 23. Seeded defects keyword-counted 29/33, 28/33 and
+31/33; the bare agent caught the most by that count, which is
+recorded, not smoothed over. PM core lost its roadmap scenario
+4.0 to 5.0 and tied discovery and prioritisation on quality.
+
+Caveats: model judges, estimated tokens, owner questions counted
+from outputs, defect counting by keyword evidence with misses
+hand-checked, PM core single run per arm. Three reruns shrink
+the single-sample risk on the original set; they do not remove
+judge taste or model specificity.

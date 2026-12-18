@@ -1,0 +1,9 @@
+{
+ "skills_loaded": "go-to-market, beachhead-segment, market-segments, metrics, experiments",
+ "loaded_skill_words": 4607,
+ "output_words": 2080,
+ "owner_questions": 4,
+ "estimated_tokens_total": 10163,
+ "measured": false,
+ "method": "round((loaded skill words + output words) x 1.33) + always-carried description estimate (A 1269, B 2350, none 0). Estimate, not a platform usage record."
+}

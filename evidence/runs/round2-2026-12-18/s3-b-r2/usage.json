@@ -1,0 +1,9 @@
+{
+ "skills_loaded": "ship-check et al (incl references)",
+ "loaded_skill_words": 18828,
+ "output_words": 1454,
+ "owner_questions": 4,
+ "estimated_tokens_total": 29325,
+ "measured": false,
+ "method": "round((loaded skill words + output words) x 1.33) + always-carried description estimate (A 1269, B 2350, none 0). Estimate, not a platform usage record."
+}

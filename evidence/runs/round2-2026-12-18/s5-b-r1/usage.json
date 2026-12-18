@@ -1,0 +1,9 @@
+{
+ "skills_loaded": "delegation, independent-review, handover",
+ "loaded_skill_words": 7408,
+ "output_words": 1933,
+ "owner_questions": 3,
+ "estimated_tokens_total": 14774,
+ "measured": false,
+ "method": "round((loaded skill words + output words) x 1.33) + always-carried description estimate (A 1269, B 2350, none 0). Estimate, not a platform usage record."
+}
