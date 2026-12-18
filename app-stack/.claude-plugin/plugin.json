@@ -1,6 +1,6 @@
 {
   "name": "app-stack",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "Run a web app for real users, provider-neutral: auth, database, environments, email, legal pages, analytics, uptime, MCP and in-app agents.",
   "author": {
     "name": "Peter Archibong"
