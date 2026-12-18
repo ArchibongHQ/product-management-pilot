@@ -23,7 +23,7 @@ This collection is built for any user, not for one person or one setup.
 
 ```text
 product-management-pilot/
-  .claude-plugin/marketplace.json   Claude Code marketplace, lists the 6 packs
+  .claude-plugin/marketplace.json   Claude Code marketplace, lists the 7 packs
   product/                          pack: deciding what to build
     .claude-plugin/plugin.json
     skills/<skill-name>/SKILL.md
@@ -40,7 +40,7 @@ product-management-pilot/
 
 Each pack is a self-contained plugin folder. Each skill is one folder with a `SKILL.md` file. A skill may carry `references/` for detail that loads on demand and `scripts/` for code the skill runs. Nothing outside a pack folder is needed to use that pack, except the shared scripts named below.
 
-## The 6 packs and 38 skills
+## The 7 packs and 44 skills
 
 | Pack | Skills | Count | Job |
 | --- | --- | --- | --- |
@@ -50,7 +50,8 @@ Each pack is a self-contained plugin folder. Each skill is one folder with a `SK
 | agent-harness | handover, retro, agent-instructions, guardrail-hooks, flight-deck, windows-agent-shell | 6 | Keep the agent setup reliable, owner in the loop |
 | app-stack | app-lifecycle, saas-authorization, database-production, auth-production, environments, ui-design, transactional-email, legal-pages, product-analytics, uptime-monitoring, mcp-server, embedded-agents | 12 | Run a web app for real users, provider-neutral |
 | product-writing | product-writing | 1 | Briefs, decision records, release notes, updates, replies |
-| Total |  | 38 |  |
+| pm-core | discovery, prioritisation, metrics, experiments, roadmap, go-to-market | 6 | Product management core |
+| Total |  | 44 |  |
 
 Pack notes:
 
@@ -63,7 +64,7 @@ Pack notes:
 
 ## The 4 manual skills
 
-Four skills start only when the owner starts them. The other 34 start on their own when the work matches.
+Four skills start only when the owner starts them. The other 40 start on their own when the work matches.
 
 | Skill | Pack | Why manual |
 | --- | --- | --- |
@@ -93,7 +94,7 @@ Method:
 3. It reports the total, the per-pack totals, and the three longest descriptions.
 4. The same script measures any installed set, so users can price their own combination of packs.
 
-Cap: the full 38-skill collection stays at or below 2,350 estimated tokens of always-carried description. A change that breaks the cap fails validation. Descriptions get cut, not the cap raised, unless a release note says why the cap moved. Installing fewer packs costs less, in proportion.
+Cap: the full 44-skill collection stays at or below 2,350 estimated tokens of always-carried description. A change that breaks the cap fails validation. Descriptions get cut, not the cap raised, unless a release note says why the cap moved. Installing fewer packs costs less, in proportion.
 
 ## Scripts
 
@@ -166,7 +167,7 @@ V1.1 also carries any fix the evidence run shows v1 needs. Nothing in v1.1 remov
 
 ## Acceptance bar
 
-- All 38 skills load in Claude Code and Codex from the marketplace, and by copied folder in one other agent. The doctor passes on a clean install.
+- All 44 skills load in Claude Code and Codex from the marketplace, and by copied folder in one other agent. The doctor passes on a clean install.
 - Fresh-user proof: a fresh user, on a different agent, a different operating system and a different stack from the maintainer's, installs from the release and completes the start-here flow on their own product, with no maintainer-specific name, rule, default or dead end. A grep for owner, company, product and assistant names on the shipping surface returns only the allowed owner spots.
 - Script tests green in GitHub Actions. Seeded-defect fixtures all caught. Clean fixtures pass untouched.
 - Always-carried description cost measured and at or below the cap.

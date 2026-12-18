@@ -2,7 +2,7 @@
 
 Product Management Pilot is an agent skill collection to help product managers and founders who ship with coding agents decide what to build, build it, have a fresh agent review it, and release it to paying users, with evidence-backed proposals, clickable screens before code, and a release gate the owner signs.
 
-Version 1 covers decide, build, review and release. A product management core pack is on the roadmap for version 1.1. The name promises more than version 1 ships, so this page says plainly what version 1 does.
+Version 1 covers decide, build, review and release, and the pm-core pack adds discovery, prioritisation, metrics, experiments, roadmap and go-to-market.
 
 ## Who it is for
 
@@ -15,7 +15,7 @@ It works with Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Copilot, Windsur
 
 ## What you get
 
-- 38 skills in 6 packs. Four you start yourself. The other 34 start on their own when the work matches.
+- 44 skills in 7 packs. Four you start yourself. The other 40 start on their own when the work matches.
 - One proposal artifact before code: research with sources, a jobs map, clickable key screens on labelled sample data, and open decisions each with a recommendation.
 - A fresh-agent review loop. The reviewer never saw the build. Rounds repeat until nothing new is above low severity and nothing high or critical remains.
 - A release gate you sign, with evidence for every precondition, then proof that the reviewed build is the one serving users.
@@ -48,7 +48,8 @@ Small work skips straight to build and its check. Complex work takes every step.
 | agent-harness | 6 | Keep the agent setup reliable, owner in the loop | handover, retro, agent-instructions, guardrail-hooks, flight-deck, windows-agent-shell |
 | app-stack | 12 | Run a web app for real users, provider-neutral | app-lifecycle, saas-authorization, database-production, auth-production, environments, ui-design, transactional-email, legal-pages, product-analytics, uptime-monitoring, mcp-server, embedded-agents |
 | product-writing | 1 | Briefs, decision records, release notes, updates, replies | product-writing |
-| Total | 38 |  |  |
+| pm-core | 6 | Discovery, prioritisation, metrics, experiments, roadmap, go-to-market | discovery, prioritisation, metrics, experiments, roadmap, go-to-market |
+| Total | 44 |  |  |
 
 Pack notes:
 
@@ -58,6 +59,7 @@ Pack notes:
 - agent-harness: a status board that survives context compaction, hard rules turned into hooks, a token budget for instructions, and the Windows traps that break agents.
 - app-stack: each skill states the job, the checks and the traps first. Provider steps follow as replaceable adapters. Legal pages are drafts from what the code collects and sends, approved by the owner, not legal advice. Analytics read back what people did, without cookies. Secrets never go in chat. Production keys never sit where development runs can read them.
 - product-writing: writes from a fact ledger in your voice. See the user-agnostic section.
+- pm-core: the product management core. Discovery evidence logs, prioritisation with trade-offs shown, metrics defined before targets, experiments with kill criteria set first, roadmaps by outcome, and go-to-market tied to evidence.
 
 ## The 4 skills you start yourself
 
@@ -72,7 +74,7 @@ Pack notes:
 
 Only the name and description of each installed skill are carried in every session. A skill full text loads only when it runs.
 
-Measured cost for the full collection: 1,081 estimated tokens, against a cap of 2,350. Per pack: product 193, ai-shipping 311, agent-teams 43, agent-harness 145, app-stack 353, product-writing 36. Method: `python3 tools/token_cost.py .` counts round(words x 1.33) per skill description, and excludes the four manual skills, whose descriptions are not carried every session. It is an estimate, not a tokenizer count, and it is stated as an estimate wherever the number appears. Installing fewer packs costs less, in proportion. Run the same command on your own installed set to price your combination.
+Measured cost for the full collection: 1,269 estimated tokens, against a cap of 2,350. Per pack: product 193, ai-shipping 311, agent-teams 43, agent-harness 145, app-stack 353, product-writing 36, pm-core 188. Method: `python3 tools/token_cost.py .` counts round(words x 1.33) per skill description, and excludes the four manual skills, whose descriptions are not carried every session. It is an estimate, not a tokenizer count, and it is stated as an estimate wherever the number appears. Installing fewer packs costs less, in proportion. Run the same command on your own installed set to price your combination.
 
 ## Install
 
@@ -120,7 +122,7 @@ If you are an engineer who wants deeper code-level playbooks, an engineer collec
 - It will not give legal advice. Legal pages are drafts for your review and, where needed, a qualified reviewer.
 - It will not lock you to a vendor, an agent, an operating system or a stack.
 - It will not impose a house writing style. Your voice and style guide lead.
-- It will not replace product discovery with users. Version 1.1 adds a product management core. Talking to users stays your job in every version.
+- It will not replace product discovery with users. Talking to users stays your job in every version.
 
 ## What leaves your computer
 
@@ -172,16 +174,12 @@ The acceptance test: a fresh user, on a different agent, operating system and st
 
 ## Roadmap
 
-Version 1.1 adds a product management core pack, planned now and built after version 1 proves itself:
-
-- discovery: interview plans, evidence logs, and what would change the decision.
-- prioritisation: scoring options against cost, reach and risk, with the trade-off stated.
-- metrics: the few numbers that show health, read without fooling yourself.
-- experiments: hypothesis, smallest test, guardrail metrics, decision rule set before the run.
-- roadmap: now, next and later, tied to outcomes instead of dates nobody believes.
-- go-to-market: first audience, channel tests, pricing checks, launch readiness.
-
-Version 1.1 also carries any fix the evidence run shows version 1 needs. Nothing in version 1.1 removes a version 1 skill without a major version and a migration note.
+The product management core pack shipped in version 0.2.0 as
+pm-core: discovery, prioritisation, metrics, experiments, roadmap
+and go-to-market. Nothing removes a shipped skill without a major
+version and a migration note. Next work is driven by evidence:
+the open scenario 3 gap, a live install proof on a clean machine,
+and fixes users report.
 
 ## Contributing
 

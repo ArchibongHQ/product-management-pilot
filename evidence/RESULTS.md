@@ -165,3 +165,22 @@ both losses stay in this record. The remaining gap, per the
 judges, is density and owner effort: the comparison output paired
 each blocker with a concrete fix and regression test in a shape
 the owner could work through faster. That stays an open fix item.
+
+## PM core pack scenarios, 18 December 2026
+
+Two frozen scenarios for the pm-core pack, Pilot against no
+collection, same model, fresh sessions, no web research, two
+blind judges, outputs stripped and shuffled. Outputs in
+`evidence/runs/pm-core-scenario-1-language-school/` and
+`evidence/runs/pm-core-scenario-2-invoicing-brazil/`.
+
+Scenario 1, language school churn, euros: Pilot 5.0, no
+collection 4.0, both judges act on Pilot. Judges credited the
+pre-committed decision line, ranked options, and kill and
+guardrail triggers protecting a two-teacher team.
+
+Scenario 2, invoicing software in Brazil, reais: Pilot 5.0, no
+collection 4.0, both judges act on Pilot.
+
+Single sample, two scenarios, estimated tokens not counted for
+this pair. A win on decision quality only. No defect claim.

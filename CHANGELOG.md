@@ -4,6 +4,16 @@ All notable changes to this collection are recorded here. Versions
 follow semantic versioning: MAJOR for breaking changes, MINOR for
 new skills or packs, PATCH for fixes and wording.
 
+## 0.2.0
+
+PM core pack: discovery, prioritisation, metrics, experiments,
+roadmap and go-to-market. 44 skills in 7 packs, token cost 1,269
+estimated. Experiments carries a Python record checker with
+seeded tests. Two blind evidence scenarios against no collection,
+both won 5.0 to 4.0, published in evidence. Security scan of the
+new pack: ALLOW, score 0, after removing Python bytecode the
+test run had created.
+
 ## 0.1.7
 
 Proof build decided local. Live hosting checked: every public
