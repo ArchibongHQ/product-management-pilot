@@ -4,6 +4,13 @@ All notable changes to this collection are recorded here. Versions
 follow semantic versioning: MAJOR for breaking changes, MINOR for
 new skills or packs, PATCH for fixes and wording.
 
+## 0.1.7
+
+Proof build decided local. Live hosting checked: every public
+route needs an account, a domain or spend, none worth it for a
+labelled example with a no-go gate. Decision recorded in the
+example README.
+
 ## 0.1.6
 
 Fresh-user proof from the published release zip, new persona,

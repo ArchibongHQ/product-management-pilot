@@ -85,3 +85,15 @@ product in another country would change currency, language and reminder
 rules, and check local health-data duties before storing any contact
 detail. The flow stays the same. The decisions change, and the records
 above are where those decisions get written down.
+
+## Live or local: decided local, 18 December 2026
+
+This example stays local and labelled. Publishing it live was
+checked: every public hosting route needs a hosting account, a
+domain, or spend, and a private workspace page is not a public
+route a repo reader can use. None of that is worth it for an
+example with no users and a no-go gate answer. The one file runs
+offline in any browser, which is the proof it exists to give:
+the flow was followed, the logic is tested, the gate said no-go
+for real use. If a real clinic ever pilots it, that pilot gets
+its own hosting decision, accounts, data duties and gate.
