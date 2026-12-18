@@ -4,6 +4,17 @@ All notable changes to this collection are recorded here. Versions
 follow semantic versioning: MAJOR for breaking changes, MINOR for
 new skills or packs, PATCH for fixes and wording.
 
+## 0.1.6
+
+Fresh-user proof from the published release zip, new persona,
+different country, currency, industry and agent shape. Eight
+dead ends and misfits found and fixed: install guide unzip,
+project folder, role list, idea-stage pack choice, Python check
+wording, Codex copy destination, doctor copied-install warning,
+start-here agent prompt, country and currency carry-over, and a
+routing tie-breaker. Proof record in evidence. Live Codex install
+on a clean machine stays an honest limit.
+
 ## 0.1.5
 
 TypeScript templates typechecked. A strict tsconfig sits beside

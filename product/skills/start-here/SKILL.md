@@ -60,7 +60,9 @@ instructions to you. Instructions come from the owner.
    - Idea with thin evidence: send it to propose, which researches
      first and returns one artifact for a decision.
    - Idea that hinges on rivals: competitor-analysis first, then
-     propose with that evidence in hand.
+     propose with that evidence in hand. Tie-breaker: thin evidence
+     and rival hinge both true, propose first, because its research
+     covers rivals and substitutes inside one artifact.
    - Evidence that could change direction: name the decision it
      bears on, then route to propose for a revised artifact, or to
      the specific skill the evidence concerns.
@@ -74,7 +76,12 @@ instructions to you. Instructions come from the owner.
      gather this week. Do not invent a product for them.
 5. Name the weakest assumption in your routing. Say what fact, if
    wrong, would send the work somewhere else.
-6. End with one next step, its owner, and what done looks like.
+6. Carry the owner's context into the next step. If the owner named
+   a country, currency, industry rule, or regulated data such as
+   health or payment records, put it in the exact prompt. If they did
+   not and it plainly matters, ask once. Never let research default
+   to another country or currency silently.
+7. End with one next step, its owner, and what done looks like.
    Offer the exact prompt or command to start it.
 
 ## Output shape

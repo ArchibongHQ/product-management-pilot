@@ -1,7 +1,7 @@
 interface:
   display_name: "Start Here"
-  short_description: "Start a product idea with research, screens, and open decisions."
-  default_prompt: "Use start-here. Research first, show me clickable key screens on labelled sample data, and list open decisions with a recommendation each."
+  short_description: "Route a product idea to the right next step."
+  default_prompt: "Use start-here. I have an idea. Classify it, say where things stand, and give me one next step with the exact prompt to start it."
 policy:
   allow_implicit_invocation: false
 # Manual invocation only. The owner starts this skill by name.
