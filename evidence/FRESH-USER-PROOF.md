@@ -129,3 +129,47 @@ unproven. The CI matrix now covers the tools on Windows and macOS
 with Python 3.9 and 3.12, but that proves the tools run there, not
 that a fresh user succeeds there. The published v0.2.0 Codex path
 stays broken for users until a release carries the marketplace fix.
+
+## CI fresh-install proof, 18 December 2026
+
+Method: a new `fresh-install` job in `.github/workflows/tests.yml`
+runs on Windows, macOS and Ubuntu runners. It downloads the latest
+published full-collection release zip, unzips it to a clean folder
+outside the checkout, and runs `tools/fresh_install_check.py`. The
+checker follows the copy-by-hand route in `docs/INSTALL.md`
+literally, as a script: it makes a new project folder, copies every
+skill folder from each pack's `skills/` folder into the project's
+`.agents/skills/` directory, then runs the collection's own doctor
+and validator on that copied install with `--copied`. It asserts
+44 skill folders landed, each with `SKILL.md`; exactly the 4 manual
+skills carry `disable-model-invocation`; the guide and start-here
+carry a first step a non-coder can follow, including carrying
+country and currency context into the next step; and a scan of the
+installed skills plus the collection surface finds no maintainer,
+company or assistant name outside the allowed owner spots and no
+absolute path from a build machine. The scan excludes `evidence/`
+and `examples/`, the maintainer files the guide tells users to
+ignore. The persona in the script is generic: any role, industry,
+country, currency, agent, operating system and stack, because the
+steps assume none of them. Seeded tests prove the checker itself:
+a clean fixture passes, and a missing skill, a forbidden name and
+an absolute build path each fail.
+
+What this proves: the published zip a fresh user downloads
+installs by the documented route and passes the documented checks
+on Windows, macOS and Ubuntu, with no maintainer name or build
+machine path in what lands. One honest detail: on a clean runner
+the doctor ends `SUMMARY WARN` with 0 failures, because no
+reviewer tool is installed there. The guide already calls that
+warning harmless, and the checker prints the exact verdict rather
+than rounding it up to PASS. The validator ends PASS.
+
+What this does not prove: simulated and CI proof is not in-person
+proof. No script can see where a real non-coder hesitates, which
+sentence they misread, or what their agent does with the folders.
+The remaining human step is exact: one real person on Windows or
+macOS installs from the release following `docs/INSTALL.md`, runs
+start-here on their own idea, and reports where they got stuck.
+Until that report exists, fresh-user success on another operating
+system in person stays unproven, and the issue tracking it stays
+open.

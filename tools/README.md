@@ -21,6 +21,12 @@ opt-in. No house style is imposed on your product or writing.
 - `doctor.py` checks an install end to end and reports platform,
   Python version, scripts and reviewer tools found.
 - `trigger_collisions.py` flags skills claiming the same work.
+- `fresh_install_check.py` installs an extracted release
+  collection by the copy-by-hand route into a clean project
+  folder and asserts the fresh-user basics: skill count, manual
+  skills, first steps, doctor and validator on the copied
+  install, and a name and absolute-path scan. Scripted proof,
+  not a person.
 - `check_sources.py` checks a cited sources list is fresh.
 - `check_budgets.py` checks an instruction file budget and that
   its references exist.
@@ -38,6 +44,9 @@ opt-in. No house style is imposed on your product or writing.
 - `newcomer_pass.py` plans and scores one-screen-per-turn passes.
 - `contrast.py` reports WCAG contrast ratios.
 - `check_mcp_package.py` validates an MCP package manifest shape.
+- `check_ship_report.py` checks a ship-check report, or with
+  `--writing-package` a sendable document package, against the
+  owner question cap: at most three, batched at the end.
 - `windows_probe.py` reports Windows shell traps in a command.
 
 ## Tests

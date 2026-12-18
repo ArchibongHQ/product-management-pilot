@@ -106,10 +106,13 @@ it changes the outcome:
   already answer. Read first, ask after.
 - Where the cost of being wrong is low and reversible, decide,
   state the default you applied, and move on. Silence then means
-  agreement, and the owner can reverse it in one line.
-- Batch the questions that remain into one short list at the end,
-  at most five, each with the default that applies if the owner
-  stays silent and what answer would change your recommendation.
+  agreement, the default is acted on, and the owner can reverse
+  it in one line. Never re-ask a default already applied.
+- Batch the questions that remain into one list at the very end,
+  after the decision or document, never interleaved: at most
+  three per report or document package. Each question names the
+  decision it changes and the default that applies if the owner
+  stays silent.
 - A question with no decision riding on it is not a question.
   It is a note. Write it as one.
 
