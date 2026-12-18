@@ -65,6 +65,38 @@ the verdicts.
    no high or critical finding remains open.
 8. Record every round: build, reviewer, findings, fixes, verdict.
 
+## Hunt the classes a quick read misses
+
+Seeded-defect tests keep showing the same shape: obvious faults
+get caught by everyone, including a bare agent. Review earns its
+keep on the classes that hide. Probe each that the surface
+touches, with a concrete case, not a worry:
+
+- Silent data loss: a partial failure, retry or timeout that
+  drops, duplicates or half-writes a record with no trace.
+- Auth boundary: one user reaching another user's record by
+  changing an id, a role check present in the page but absent
+  on the server, a token that never expires or can be reused.
+- Money: totals computed in the browser and trusted, floating
+  point rounding, currency or tax applied twice or not at all.
+- Time: local time stored where UTC belongs, clock-change weeks,
+  a date edge at month or year end, a deadline in the wrong zone.
+- Migration and rollback: a schema change the previous release
+  cannot read, so rolling back breaks live data.
+- Secrets: keys in the repo, in logs, in error messages, or a
+  webhook accepted with no signature check.
+- Retry and race: a charge or send retried with no idempotency
+  key, two writers racing on the same record.
+- Deletion and privacy: an account deleted while records and
+  files remain, a privacy promise the code contradicts, backups
+  that have never been restored.
+
+Where the tools are installed, run
+tools/check_defect_classes.py on the target first; it flags the
+machine-checkable subset with locations. A clean scan is a floor,
+not a verdict. Report which classes you probed, which the surface
+does not touch, and which you could not reach.
+
 ## The one allowed skip
 
 Only a wording, label or link change may skip a round, and only
@@ -92,6 +124,22 @@ final round, and zero high or critical open from any round.
 - Fixes landed, each with its failing-first test.
 - Skips taken, with owner agreement.
 - What the reviewer could not reach or run, named plainly.
+
+## Owner effort: ask less, decide more
+
+The owner's attention is the scarcest input. Spend it only where
+it changes the outcome:
+
+- Never ask what the supplied files, records or earlier answers
+  already answer. Read first, ask after.
+- Where the cost of being wrong is low and reversible, decide,
+  state the default you applied, and move on. Silence then means
+  agreement, and the owner can reverse it in one line.
+- Batch the questions that remain into one short list at the end,
+  at most five, each with the default that applies if the owner
+  stays silent and what answer would change your recommendation.
+- A question with no decision riding on it is not a question.
+  It is a note. Write it as one.
 
 ## Quality bar
 
