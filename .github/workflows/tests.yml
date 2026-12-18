@@ -39,3 +39,5 @@ jobs:
         run: node agent-harness/skills/flight-deck/tools/test_owner_page.cjs
       - name: Proof build check
         run: node examples/proof-build/test_waitlist.cjs
+      - name: TypeScript templates typecheck
+        run: npx -y -p typescript@5.9.3 tsc -p app-stack/skills/embedded-agents/templates/tsconfig.json
