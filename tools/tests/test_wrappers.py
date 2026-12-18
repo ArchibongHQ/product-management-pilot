@@ -1,3 +1,4 @@
+import importlib.util
 import json
 import subprocess
 import sys
@@ -11,6 +12,33 @@ TOOLS = Path(__file__).resolve().parent.parent
 def run(tool, *args, **kwargs):
     return subprocess.run([sys.executable, str(TOOLS / tool)] + list(args),
                           capture_output=True, text=True, timeout=60, **kwargs)
+
+
+def load_wrapper():
+    spec = importlib.util.spec_from_file_location(
+        "review_wrapper", TOOLS / "review_wrapper.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+class SplitCommandTests(unittest.TestCase):
+    def test_windows_paths_keep_backslashes(self):
+        wrapper = load_wrapper()
+        argv = wrapper.split_command(
+            r"C:\tools\reviewer.exe --fast", windows=True)
+        self.assertEqual(argv, [r"C:\tools\reviewer.exe", "--fast"])
+
+    def test_windows_quoted_path_with_spaces(self):
+        wrapper = load_wrapper()
+        argv = wrapper.split_command(
+            r'"C:\Program Files\reviewer.exe" -p', windows=True)
+        self.assertEqual(argv, [r"C:\Program Files\reviewer.exe", "-p"])
+
+    def test_posix_split_unchanged(self):
+        wrapper = load_wrapper()
+        argv = wrapper.split_command("some-reviewer --fast", windows=False)
+        self.assertEqual(argv, ["some-reviewer", "--fast"])
 
 
 class ReviewWrapperTests(unittest.TestCase):

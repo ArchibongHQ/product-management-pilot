@@ -21,7 +21,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: ubuntu-latest
+          # ubuntu-22.04, not ubuntu-latest: the current latest
+          # image has no Python 3.9 build for setup-python.
+          - os: ubuntu-22.04
             python-version: "3.9"
           - os: ubuntu-latest
             python-version: "3.12"
