@@ -61,3 +61,48 @@ jobs:
         run: node examples/proof-build/test_waitlist.cjs
       - name: TypeScript templates typecheck
         run: npx -y -p typescript@5.9.3 tsc -p app-stack/skills/embedded-agents/templates/tsconfig.json
+
+  fresh-install:
+    # Fresh-user proof short of a person: download the latest
+    # published release zip, unzip it outside the checkout, and
+    # install it the copy-by-hand way docs/INSTALL.md describes,
+    # on Windows, macOS and Ubuntu. The checker asserts the skill
+    # count, the manual skills, the first steps, doctor and
+    # validate on the copied install, and a name and
+    # absolute-path scan. Scripted proof is not in-person proof:
+    # one real person on Windows or macOS still has to do this by
+    # hand and report where they got stuck.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      # The full-collection zip is the one asset whose name goes
+      # straight from the project name to the version number; the
+      # per-pack zips carry a pack name in between.
+      - name: Download latest published release zip
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view --json tagName --jq .tagName
+          gh release download --pattern 'product-management-pilot-[0-9]*.zip' --dir "${{ runner.temp }}/release"
+      # Python steps, not shell: env expansion and unzip differ
+      # between bash and PowerShell, Python does not.
+      - name: Unzip outside the checkout
+        env:
+          RELEASE_DIR: ${{ runner.temp }}/release
+          COLLECTION: ${{ runner.temp }}/collection
+        run: python -c "import os,pathlib,zipfile; z=sorted(pathlib.Path(os.environ['RELEASE_DIR']).glob('*.zip')); assert len(z)==1, z; print('release zip:', z[0].name); zipfile.ZipFile(z[0]).extractall(os.environ['COLLECTION'])"
+      - name: Fresh install check
+        env:
+          COLLECTION: ${{ runner.temp }}/collection
+          WORK: ${{ runner.temp }}/fresh-work
+        run: python -c "import os,subprocess,sys; sys.exit(subprocess.run([sys.executable,'tools/fresh_install_check.py',os.environ['COLLECTION'],'--work',os.environ['WORK']]).returncode)"

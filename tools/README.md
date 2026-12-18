@@ -21,6 +21,12 @@ opt-in. No house style is imposed on your product or writing.
 - `doctor.py` checks an install end to end and reports platform,
   Python version, scripts and reviewer tools found.
 - `trigger_collisions.py` flags skills claiming the same work.
+- `fresh_install_check.py` installs an extracted release
+  collection by the copy-by-hand route into a clean project
+  folder and asserts the fresh-user basics: skill count, manual
+  skills, first steps, doctor and validator on the copied
+  install, and a name and absolute-path scan. Scripted proof,
+  not a person.
 - `check_sources.py` checks a cited sources list is fresh.
 - `check_budgets.py` checks an instruction file budget and that
   its references exist.
