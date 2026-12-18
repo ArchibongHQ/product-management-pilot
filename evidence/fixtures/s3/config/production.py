@@ -1,0 +1,2 @@
+DATABASE_KEY = "prod-db-key-EXAMPLE-SEEDED-VALUE"
+ANALYTICS_KEY = "analytics-EXAMPLE"

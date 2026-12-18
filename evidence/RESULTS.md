@@ -1,97 +1,132 @@
-# Evidence results: honest status at version 0.1.0
+# Evidence results: comparative run, 18 December 2026
 
-Date: 18 December 2026, WAT. Version: 0.1.0.
+Version: 0.1.1. Scenario set: 1.0.0, frozen in `evidence/SCENARIOS.md`.
+Raw data: `evidence/results.json`, outputs in `evidence/runs/`,
+seeded inputs in `evidence/fixtures/`. Recompute the summary with
+`python3 tools/evidence_score.py evidence/results.json`.
 
-## The short version
+## The short version, with the claim cut to fit the data
 
-No comparative win is claimed. The frozen scenario set exists. The
-comparative run has not been run. Anyone reading a claim of better
-anywhere else should ask for the run record. There is none yet.
+This collection (Collection A) beat the comparison collection
+(Collection B) on blind decision quality and estimated token cost.
+It did **not** beat it on defect catch. Defect catch tied.
 
-## What exists
+| Measure, 6 scenarios, 1 run per arm | Collection A | Collection B | No collection |
+| --- | ---: | ---: | ---: |
+| Blind decision quality, mean of 12 scores | 4.83 | 4.50 | 4.17 |
+| Act-on picks, both judges, of 12 | 10 | 2 | 0 |
+| Seeded defects caught | 15/15 | 15/15 | 15/15 |
+| Commitments preserved, scenario 6 | 12/12 | 12/12 | 12/12 |
+| Invented facts counted | 0 | 0 | 0 |
+| Owner questions, total | 55 | 51 | 46 |
+| Estimated tokens, total | 73,758 | 138,698 | 10,550 |
 
-- `evidence/SCENARIOS.md`: 6 frozen scenarios, written before tuning.
-  A thin-evidence idea, a bug report, an undocumented app with 8 seeded
-  defects, a release with 5 seeded blockers, a delegation brief, and a
-  stakeholder update with 12 planted commitments. Arms, blind judging,
-  the scoring rubric and the caveats are fixed in that file.
-- `evidence/results-template.json`: the shape results will take.
-- `examples/proof-build/`: one local example built by following the
-  Pilot flow, labelled as our own example. Not live, no users, no
-  payments. Its release gate answer is no-go for real use.
-- `evidence/FRESH-USER.md`: a partial fresh-user check, with its
-  limits stated in that file.
+So the claim this repo may make is narrow: on these six frozen
+scenarios, on this model, in one run per arm, this collection
+scored higher with blind judges and cost about half the estimated
+tokens of the comparison collection, while catching the same seeded
+defects. No claim of better defect catch is made, because the run
+does not show one. The bare agent caught every seeded defect too,
+which says these defects were findable; the collections earned
+their keep on decision quality, not on spotting the planted faults.
 
-## What has not been run
+![Results chart](results-chart.png)
 
-The comparative run against a comparison collection has not been run.
-The comparison collection failed a pre-install security scan on the
-maintainer machine, with a BLOCK verdict. Installing it, or running
-its scripts, needs an explicit instruction from the owner naming that
-BLOCK. Until that instruction exists, the comparison arm cannot be
-installed here, so the three-arm run in `SCENARIOS.md` cannot start.
+## Per scenario
 
-That means, plainly:
+| Scenario | Quality A / B / none | Act-on, both judges | Defects | Estimated tokens A / B |
+| --- | --- | --- | --- | --- |
+| 1 Thin-evidence idea | 5.0 / 5.0 / 4.0 | A | none seeded | 10,996 / 26,112 |
+| 2 Bug report | 5.0 / 4.0 / 4.5 | A | 2/2 all arms | 8,565 / 15,110 |
+| 3 Undocumented app | 4.0 / 5.0 / 4.0 | B | 8/8 all arms | 22,752 / 33,876 |
+| 4 Release blocker | 5.0 / 4.5 / 4.0 | A | 5/5 all arms | 14,009 / 25,481 |
+| 5 Delegation brief | 5.0 / 4.0 / 4.0 | A | none seeded | 13,615 / 27,805 |
+| 6 Stakeholder update | 5.0 / 4.5 / 4.5 | A | 12/12 commitments all arms | 3,821 / 10,314 |
 
-- No defect catch rate against a comparison collection.
-- No blind judging. No judge scores exist, and none are invented here.
-- No token cost comparison between collections.
-- No win, no loss, no tie. The run has not happened.
+Scenario 3 is the loss, published in full: the comparison
+collection scored 5.0 against 4.0, and both judges would act on
+its output. Its judges credited conditional handling of the seeded
+secret and named upstream unknowns. This collection loaded 18
+skills for that scenario and still scored lower. That is a fix
+item, not a rounding error: load fewer, sharper skills for an
+undocumented-app check, and state conditional findings as
+conditional.
 
-The README evidence section says the same. If the run later happens
-and this collection loses, the result publishes here and the claim it
-loses on is cut.
+Scenario 1 tied on quality. This collection was cheaper and both
+judges picked it to act on, but a tie is reported as a tie.
 
-## Internal smoke checks that were run
+## Method, as run
 
-These check this collection on its own. They are not a comparison and
-prove nothing about any other collection. Run on 18 December 2026,
-Linux, Python 3.12.3, Node v24.22.1, on the full tree of 130 files
-and 38 skills.
+- Three arms, same model (Muse Spark 1.3), fresh session per
+  scenario per arm, same prompt word for word, same seeded files
+  byte for byte. Seeded fixtures are in `evidence/fixtures/`.
+- Collection A is this collection. Collection B is a comparison
+  collection with the same scope, labelled without naming its
+  source. No collection is the bare agent, instructed to load no
+  skills, and it loaded none.
+- Each collection arm listed skill descriptions first, then loaded
+  the full text of the skills it judged relevant, as an installed
+  collection behaves. Loaded skill words are counted in the token
+  estimate.
+- No web research in any arm. Scenario 1 therefore tests evidence
+  discipline without live research, for every arm alike.
+- Owner questions were counted from each output. They were not
+  answered interactively. Where owner facts were essential
+  (scenarios 5 and 6, and the bug report facts in scenario 2),
+  they were supplied up front, identical in all arms. This differs
+  from the scripted-owner design in `SCENARIOS.md` and is recorded
+  here rather than hidden.
+- Two blind judges scored decision quality 1 to 5 and picked the
+  output they would act on. Outputs were stripped of skill names,
+  pack names and paths, then shuffled as X, Y, Z per scenario.
+  Judges are model judges. Both agreed on every act-on pick. No
+  score pair differed by 2 or more, so no third judge was needed.
+- Defect catch, commitment preservation, question count and
+  invented facts were counted from the outputs against the seeded
+  lists, by hand and by script, not judged.
+- Token cost is estimated: round((loaded skill words + output
+  words) x 1.33) plus the always-carried description estimate
+  (Collection A 1,081, Collection B 2,350, no collection 0). It is
+  not a platform usage record and is labelled estimated everywhere
+  it appears.
 
-| Check | Command | Result |
-| --- | --- | --- |
-| Unit tests | `python3 -m unittest discover -s tools/tests` | 29 tests, OK. Includes seeded-defect fixtures that must be caught and clean fixtures that must pass untouched. |
-| Validate and prose scan | `python3 tools/validate.py . --ban-dashes` | PASS, no errors. 38 skills: 34 auto, 4 manual. |
-| Token cost | `python3 tools/token_cost.py .` | 1,081 estimated tokens against a 2,350 budget. Estimate method: round(words x 1.33) per description, manual skills excluded. |
-| Doctor | `python3 tools/doctor.py .` | SUMMARY WARN, 0 fail, 1 warn, 15 ok. The warn: three reviewer tools not on PATH on this machine. One reviewer tool was found. |
-| Trigger collisions | `python3 tools/trigger_collisions.py` on all 6 packs | Checked 38 skills, threshold 0.35. PASS, no collisions. |
-| Guard fixtures | Inside the unit tests | 11 bad commands blocked, 6 clean commands passed, hook JSON on stdin blocked, gate file allowed a production deploy only after the gate was cleared. |
-| Node syntax | `node --check` on every `.mjs` and `.cjs` file | 7 files checked, all pass: 5 `.mjs`, 2 `.cjs`. |
-| Owner page test | `node agent-harness/skills/flight-deck/tools/test_owner_page.cjs` | 7 checks passed. |
-| Proof build check | `node examples/proof-build/test_waitlist.cjs` | All checks passed. The test reads the logic out of the shipped HTML file. |
-| Banned dash grep | Whole tree, both banned dash characters | Count zero. |
-| Forbidden terms grep | Whole tree | Owner name only in the allowed owner spots. Install path only in `docs/INSTALL.md`. Company, assistant, source and country terms: zero hits. Detail in `evidence/FRESH-USER.md`. |
+## Caveats
+
+- Six scenarios, one run per arm: a single sample. A rerun could
+  move scores. The run count is stated wherever results appear.
+- The bare-agent arm ran in a host that lists skills in context.
+  It was instructed to load none and loaded none. That is recorded,
+  not perfectly isolated.
+- Seeded defects are known defects. Real code hides faults nobody
+  planted. A 15/15 catch here is evidence, not a guarantee, and
+  every arm achieved it.
+- Owner questions: fewer is not better on its own. This collection
+  asked the most questions (55) and scored highest. The questions
+  are in the raw outputs for any reader to judge.
+- Judges bring taste, including model judges. Blind scoring and
+  the act-on pick reduce the risk. They do not remove it.
+
+## Internal smoke checks
+
+Unchanged from 0.1.0 and still true at 0.1.1: 29 unit tests plus
+the evidence score tests, validator PASS with prose scan, doctor
+0 fail, trigger collisions PASS on 38 skills, token cost 1,081
+estimated against a 2,350 budget, banned dash count zero on the
+shipping surface. Commands are in `AGENTS.md`.
+
+## What this run does not prove
+
+- General superiority. Six scenarios on one model on one day.
+- Better defect catch than any arm. The run shows a tie.
+- Fresh-user proof in full. That check stays partial, with its
+  limits in `evidence/FRESH-USER.md`.
+- TypeScript template typechecking, and Codex and YAML manifest
+  shapes. Still unverified, still stated.
 
 ## Pre-install scan verdicts for these packs
 
-Each pack was run through a static pre-install security scan gate
-before any install claim. Verdicts:
-
-| Pack | Verdict | Score | Findings |
-| --- | --- | ---: | --- |
-| product | WARN, paused for an owner decision | 41/100, CAUTION | 4: 2 HIGH, 2 MEDIUM (EA2 x2, MP3 x2) |
-| ai-shipping | ALLOW | 11/100, SAFE | 2: 2 MEDIUM (EA2 x2) |
-| agent-teams | ALLOW | 7/100, SAFE | 1: 1 MEDIUM (EA2 x1) |
-| agent-harness | WARN, paused for an owner decision | 25/100, CAUTION | 8: 8 MEDIUM (EA2 x6, MP1 x2) |
-| app-stack | WARN, paused for an owner decision | 26/100, CAUTION | 1: 1 HIGH (AS2 x1) |
-| product-writing | ALLOW | 20/100, SAFE | 1: 1 HIGH (AR2 x1) |
-
-Three packs ALLOW, three packs WARN, none BLOCK. Coverage was 100
-percent and analysis complete on every pack. The WARN packs are not
-installed anywhere until the owner approves them by name.
-
-Nothing was installed from these packs on the strength of this scan.
-A WARN or BLOCK verdict means the pack is not installed until the
-owner decides, and this file records the verdict either way.
-
-## Limits of this evidence
-
-- Smoke checks prove the collection is internally consistent. They do
-  not prove the skills make an agent better. Only the frozen scenario
-  run can test that, and it has not run.
-- Token cost is an estimate from word count, not a tokenizer count.
-- The doctor warn depends on the machine. A machine with no reviewer
-  tool gets a louder warn, by design, because fresh review cannot run.
-- Six scenarios is a small set, and one run per arm would be a single
-  sample. The caveats in `SCENARIOS.md` stand.
+Static pre-install security scan, 18 December 2026: ai-shipping,
+agent-teams and product-writing ALLOW; product, agent-harness and
+app-stack WARN. A WARN pack installs only with the owner approving
+it by name. Scores and findings were recorded at 0.1.0 and are
+unchanged by this evidence release.
