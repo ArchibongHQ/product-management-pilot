@@ -43,7 +43,7 @@ Last verified: 18 December 2026, against release v0.3.1.
 | 7 packs, 44 skills | Shipped | Counts and manual skills in [Packs and skills](#packs-and-skills), checked by `tools/validate.py` |
 | Codex plugin install | Proven live | All 7 packs installed and enabled in a clean, isolated home, 18 December 2026. See [Works with](#works-with) |
 | Claude Code marketplace | Shape-verified | Manifests follow the marketplace shape and pass the validator. A live install on a clean machine is not yet claimed |
-| Copied skill folders | Proven in simulation | Fresh-user runs from the published zip, labelled simulated, in [evidence/FRESH-USER-PROOF.md](evidence/FRESH-USER-PROOF.md) |
+| Copied skill folders | Proven in CI and simulation | CI downloads the published zip and installs by the documented copy route on Windows, macOS and Ubuntu. Fresh-user runs are labelled simulated. In-person proof is still owed. See [evidence/FRESH-USER-PROOF.md](evidence/FRESH-USER-PROOF.md) |
 | Comparative evidence | Published, with losses | Two rounds, blind judging, full data in [evidence/RESULTS.md](evidence/RESULTS.md) |
 | Proof build | Local example, gate says no-go | Labelled as our own example, not live, no users, no payments. See [examples/proof-build](examples/proof-build/README.md) |
 
@@ -57,7 +57,7 @@ Only the proof we have is claimed. A documented install path is not the same as 
 | --- | --- | --- |
 | Codex | Plugin marketplace, packs installed from the plugin list | Live install proven in an isolated home, 18 December 2026: all 7 packs listed, installed and enabled, 44 skills in the plugin cache, manual skills kept manual |
 | Claude Code | Marketplace, packs at project, local or user scope | Shape-verified: marketplace and pack manifests follow the documented shape and pass `tools/validate.py`. Live behaviour on a clean machine is not claimed here |
-| Any agent that reads SKILL.md folders | Copied skill folders, or the skills CLI | Copied-folder path proven in simulated fresh-user runs from the published zip. Cursor, Gemini CLI, OpenCode, Copilot and Windsurf are named in the install guide as skills-CLI targets; a live install in each is not claimed |
+| Any agent that reads SKILL.md folders | Copied skill folders, or the skills CLI | Copied-folder path proven in CI from the published zip on Windows, macOS and Ubuntu, plus simulated fresh-user runs. In-person proof still owed. Cursor, Gemini CLI, OpenCode, Copilot and Windsurf are named in the install guide as skills-CLI targets; a live install in each is not claimed |
 
 Scripts need Python 3.9 or later for collection tooling, Node for the scripts that run inside your own Node app, and a TypeScript app for the copied templates. The collection runs on macOS, Windows and Linux, on any stack. Why each language is used is recorded in [docs/PARITY.md](docs/PARITY.md).
 
