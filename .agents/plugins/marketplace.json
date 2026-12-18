@@ -1,0 +1,62 @@
+{
+  "name": "product-management-pilot",
+  "interface": {
+    "displayName": "Product Management Pilot"
+  },
+  "plugins": [
+    {
+      "name": "product",
+      "source": {
+        "path": "./product"
+      },
+      "interface": {
+        "displayName": "Product"
+      }
+    },
+    {
+      "name": "ai-shipping",
+      "source": {
+        "path": "./ai-shipping"
+      },
+      "interface": {
+        "displayName": "AI Shipping"
+      }
+    },
+    {
+      "name": "agent-teams",
+      "source": {
+        "path": "./agent-teams"
+      },
+      "interface": {
+        "displayName": "Agent Teams"
+      }
+    },
+    {
+      "name": "agent-harness",
+      "source": {
+        "path": "./agent-harness"
+      },
+      "interface": {
+        "displayName": "Agent Harness"
+      }
+    },
+    {
+      "name": "app-stack",
+      "source": {
+        "path": "./app-stack"
+      },
+      "interface": {
+        "displayName": "App Stack"
+      }
+    },
+    {
+      "name": "product-writing",
+      "source": {
+        "path": "./product-writing"
+      },
+      "interface": {
+        "displayName": "Product Writing"
+      }
+    }
+  ]
+}

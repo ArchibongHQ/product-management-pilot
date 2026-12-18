@@ -1,0 +1,19 @@
+{
+  "name": "agent-teams",
+  "version": "0.1.4",
+  "description": "Use other agents as peer, builder or reviewer, with cold-start briefs and separated roles. No session reviews its own work.",
+  "author": {
+    "name": "Peter Archibong"
+  },
+  "license": "MIT",
+  "keywords": [
+    "delegation",
+    "agents",
+    "review"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Agent Teams",
+    "shortDescription": "Use other agents as peer, builder or reviewer, with cold-start briefs and separated roles. No session reviews its own work."
+  }
+}
