@@ -94,6 +94,19 @@ result. If you cannot build the case, mark the finding as a
 suspicion and say what would confirm it. Never report a defect you
 only feel. Never hide one you can show.
 
+## Defect classes to hunt
+
+Beyond the change itself, probe the classes that hide: silent
+data loss on partial failure, auth boundaries checked only in
+the page, money in floating point or trusted from the browser,
+naive local time, migrations the previous release cannot read,
+secrets in code or logs, unsigned webhooks, retries with no
+idempotency key, deletion that orphans records, backups never
+restored. Where the tools are installed, run
+tools/check_defect_classes.py first and confirm or dismiss each
+hit with evidence. Name the classes probed and the ones the
+surface does not touch.
+
 ## Traps
 
 - Reviewing the description instead of the code.

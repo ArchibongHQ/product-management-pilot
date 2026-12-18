@@ -103,6 +103,22 @@ single loud day.
 - Proof offered to buyers can be checked by a sceptic.
 - Support and measurement are ready before wave one, not after.
 
+## Owner effort: ask less, decide more
+
+The owner's attention is the scarcest input. Spend it only where
+it changes the outcome:
+
+- Never ask what the supplied files, records or earlier answers
+  already answer. Read first, ask after.
+- Where the cost of being wrong is low and reversible, decide,
+  state the default you applied, and move on. Silence then means
+  agreement, and the owner can reverse it in one line.
+- Batch the questions that remain into one short list at the end,
+  at most five, each with the default that applies if the owner
+  stays silent and what answer would change your recommendation.
+- A question with no decision riding on it is not a question.
+  It is a note. Write it as one.
+
 ## Traps
 
 - Launching to everyone, which means reaching no one well.
