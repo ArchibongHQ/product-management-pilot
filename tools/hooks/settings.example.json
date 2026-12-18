@@ -1,0 +1,1 @@
+{"hooks":{"PreToolUse":[{"hooks":[{"command":"python3 tools/guard_one_way_doors.py --gate-file .release-gate","type":"command"},{"command":"python3 tools/block_wrong_identity.py --name \"Your Name\" --email you@example.com","type":"command"}],"matcher":"Bash"}]}}

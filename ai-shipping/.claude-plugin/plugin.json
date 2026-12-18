@@ -1,0 +1,16 @@
+{
+  "name": "ai-shipping",
+  "version": "0.1.0",
+  "description": "Ship work a fresh reviewer has checked: code review, independent review rounds, tests, static audit, and an owner-signed release gate.",
+  "author": {
+    "name": "Peter Archibong"
+  },
+  "license": "MIT",
+  "keywords": [
+    "review",
+    "release",
+    "testing",
+    "audit",
+    "shipping"
+  ]
+}
