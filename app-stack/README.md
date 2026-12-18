@@ -24,11 +24,15 @@ profiles: hosted services, or self hosted on one server.
 
 ## Profiles
 
-- `references/hosted-profile.md`: managed roles for hosting, auth,
-  database, email, analytics and uptime, with example provider
-  classes and an exit check per role. Examples, not lock in.
-- `references/self-hosted-profile.md`: Docker on a single server,
-  reverse proxy, backups, updates and monitoring.
+Every skill in this pack carries both profiles in its own
+`references/` folder, so a skill copied alone keeps working:
+
+- `references/hosted-profile.md` inside each skill: managed roles
+  for hosting, auth, database, email, analytics and uptime, with
+  example provider classes and an exit check per role. Examples,
+  not lock in.
+- `references/self-hosted-profile.md` inside each skill: Docker on
+  a single server, reverse proxy, backups, updates and monitoring.
 
 Pick one profile per app, or mix by role. Email and payments stay
 with specialist providers in both profiles for most apps.
@@ -46,5 +50,6 @@ with specialist providers in both profiles for most apps.
 
 Copy the `skills/` folders into your agent skills directory, or
 install the pack through your agent plugin marketplace where
-available. Skills load by description, so keep the whole pack
-together for the sibling boundaries to work.
+available. A single skill folder copied alone also works, profiles
+included. Keeping the whole pack together is still the better
+default, so the sibling boundaries between skills work.

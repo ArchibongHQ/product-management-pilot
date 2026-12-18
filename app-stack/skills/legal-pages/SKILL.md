@@ -43,8 +43,8 @@ Legal pages must describe the real app, not a template's app. This skill reads t
 ## Provider profiles
 
 State the job, checks and traps first. Then pick a profile.
-Full detail: `../../references/hosted-profile.md` and
-`../../references/self-hosted-profile.md`.
+Full detail: `references/hosted-profile.md` and
+`references/self-hosted-profile.md`.
 
 Hosted profile:
 - List every managed processor and what data it receives.

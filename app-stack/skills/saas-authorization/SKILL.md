@@ -42,8 +42,8 @@ Authorization answers one question on every request: may this person do this to 
 ## Provider profiles
 
 State the job, checks and traps first. Then pick a profile.
-Full detail: `../../references/hosted-profile.md` and
-`../../references/self-hosted-profile.md`.
+Full detail: `references/hosted-profile.md` and
+`references/self-hosted-profile.md`.
 
 Hosted profile:
 - Use database row policies or the framework equivalent as a second wall.

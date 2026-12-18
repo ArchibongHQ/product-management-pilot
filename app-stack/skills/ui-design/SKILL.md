@@ -44,8 +44,8 @@ A screen earns its place by helping one person finish one job. This skill starts
 ## Provider profiles
 
 State the job, checks and traps first. Then pick a profile.
-Full detail: `../../references/hosted-profile.md` and
-`../../references/self-hosted-profile.md`.
+Full detail: `references/hosted-profile.md` and
+`references/self-hosted-profile.md`.
 
 Hosted profile:
 - Hosted design tools are fine for mockups. The shipped screens still pass the same checks.

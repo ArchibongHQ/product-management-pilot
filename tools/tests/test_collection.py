@@ -99,6 +99,40 @@ class ValidateTests(unittest.TestCase):
             self.assertEqual(result.returncode, 1)
             self.assertIn("duplicate skill name", result.stdout)
 
+    def test_reference_outside_skill_folder_caught(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pack = make_pack(tmp)
+            (pack / "references").mkdir()
+            (pack / "references" / "profile.md").write_text("# Profile\n")
+            skill = pack / "skills" / "price-menu" / "SKILL.md"
+            skill.write_text(skill.read_text() +
+                             "\nFull detail: `../../references/profile.md`.\n")
+            result = run("validate.py", tmp)
+            self.assertEqual(result.returncode, 1, result.stdout)
+            self.assertIn("outside the skill folder", result.stdout)
+
+    def test_reference_inside_skill_folder_passes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pack = make_pack(tmp)
+            refs = pack / "skills" / "price-menu" / "references"
+            refs.mkdir()
+            (refs / "profile.md").write_text("# Profile\n")
+            skill = pack / "skills" / "price-menu" / "SKILL.md"
+            skill.write_text(skill.read_text() +
+                             "\nFull detail: `references/profile.md`.\n")
+            result = run("validate.py", tmp)
+            self.assertEqual(result.returncode, 0, result.stdout)
+
+    def test_missing_reference_caught(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pack = make_pack(tmp)
+            skill = pack / "skills" / "price-menu" / "SKILL.md"
+            skill.write_text(skill.read_text() +
+                             "\nFull detail: `references/missing.md`.\n")
+            result = run("validate.py", tmp)
+            self.assertEqual(result.returncode, 1, result.stdout)
+            self.assertIn("does not resolve", result.stdout)
+
     def test_dash_scan_is_opt_in(self):
         with tempfile.TemporaryDirectory() as tmp:
             pack = make_pack(tmp)

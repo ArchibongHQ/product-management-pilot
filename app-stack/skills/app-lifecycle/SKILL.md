@@ -42,8 +42,8 @@ Keep the whole journey in view so no stage gets skipped in excitement. Each stag
 ## Provider profiles
 
 State the job, checks and traps first. Then pick a profile.
-Full detail: `../../references/hosted-profile.md` and
-`../../references/self-hosted-profile.md`.
+Full detail: `references/hosted-profile.md` and
+`references/self-hosted-profile.md`.
 
 Hosted profile:
 - Managed hosting, auth, database and email shorten stages 3 and 4.

@@ -44,8 +44,8 @@ Transactional email is the mail the app must send for the product to work: codes
 ## Provider profiles
 
 State the job, checks and traps first. Then pick a profile.
-Full detail: `../../references/hosted-profile.md` and
-`../../references/self-hosted-profile.md`.
+Full detail: `references/hosted-profile.md` and
+`references/self-hosted-profile.md`.
 
 Hosted profile:
 - A managed sending service handles queues, bounces and reputation as one role.

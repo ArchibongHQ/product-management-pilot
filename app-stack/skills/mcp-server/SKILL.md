@@ -43,8 +43,8 @@ An MCP server lets other people's agents use your app through named tools. That 
 ## Provider profiles
 
 State the job, checks and traps first. Then pick a profile.
-Full detail: `../../references/hosted-profile.md` and
-`../../references/self-hosted-profile.md`.
+Full detail: `references/hosted-profile.md` and
+`references/self-hosted-profile.md`.
 
 Hosted profile:
 - Host the server like the app, with managed auth in front of it.
