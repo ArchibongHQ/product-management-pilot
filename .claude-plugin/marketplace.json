@@ -1,7 +1,7 @@
 {
   "metadata": {
     "description": "Agent skills to decide what to build, build it, have a fresh agent review it, and release it to paying users.",
-    "version": "0.1.1"
+    "version": "0.1.2"
   },
   "name": "product-management-pilot",
   "owner": {
@@ -20,7 +20,7 @@
       "license": "MIT",
       "name": "product",
       "source": "./product",
-      "version": "0.1.1"
+      "version": "0.1.2"
     },
     {
       "description": "Ship work a fresh reviewer has checked: code review, independent review rounds, tests, static audit, and an owner-signed release gate.",
@@ -34,7 +34,7 @@
       "license": "MIT",
       "name": "ai-shipping",
       "source": "./ai-shipping",
-      "version": "0.1.1"
+      "version": "0.1.2"
     },
     {
       "description": "Use other agents as peer, builder or reviewer, with cold-start briefs and separated roles. No session reviews its own work.",
@@ -46,7 +46,7 @@
       "license": "MIT",
       "name": "agent-teams",
       "source": "./agent-teams",
-      "version": "0.1.1"
+      "version": "0.1.2"
     },
     {
       "description": "Keep the agent setup reliable with the owner in the loop: status board, guardrail hooks, instruction budget, handover and retro.",
@@ -59,7 +59,7 @@
       "license": "MIT",
       "name": "agent-harness",
       "source": "./agent-harness",
-      "version": "0.1.1"
+      "version": "0.1.2"
     },
     {
       "description": "Run a web app for real users, provider-neutral: auth, database, environments, email, legal pages, analytics, uptime, MCP and in-app agents.",
@@ -74,7 +74,7 @@
       "license": "MIT",
       "name": "app-stack",
       "source": "./app-stack",
-      "version": "0.1.1"
+      "version": "0.1.2"
     },
     {
       "description": "Product briefs, decision records, release notes, stakeholder updates and support replies from a fact ledger, in the user's own voice.",
@@ -87,7 +87,7 @@
       "license": "MIT",
       "name": "product-writing",
       "source": "./product-writing",
-      "version": "0.1.1"
+      "version": "0.1.2"
     }
   ]
 }
