@@ -2,10 +2,11 @@
 """Check a ship-check report is decision-ready, not a wall.
 
 Rules a report can be checked for mechanically: verdict first,
-owner decisions before findings (at most five), every critical
+owner decisions before findings (at most three), every critical
 or high finding paired with a fix and a regression test, owner
-questions batched at the end (at most five, each with the
-default that applies if the owner stays silent), plus:
+questions batched at the end (at most three in the whole report,
+counted wherever they appear, never before the decisions, each
+with the default that applies if the owner stays silent), plus:
 
 1. Routing budget. The report names the skills it loaded on a
    "Skills loaded:" line. Loading everything is not a check, it
@@ -17,6 +18,12 @@ default that applies if the owner stays silent), plus:
    Conditional evidence stated as certain is flagged: a secret in
    a repo is observed, whether it is live is unknown until the
    owner proves rotation, and the report must say so.
+
+With --writing-package the same owner question cap checks a
+sendable document package instead: zero owner questions inside
+the sendable document before the divider, and after the divider
+at most three missing facts, each phrased as a stated assumption
+applied in the draft, not as a question.
 
 What this cannot check: whether the right skills were loaded, or
 whether a label is honest. That stays with the reviewer.
@@ -37,6 +44,7 @@ OVERCLAIMS = (
     re.compile(r"\b(is|are) definitely\b", re.I),
     re.compile(r"\bguaranteed to\b", re.I),
 )
+OWNER_QUESTION_CAP = 3
 HEDGES = ("whether", "if ", "treat it as", "treat as", "unknown",
           "cannot be proven", "not proven", "may ", "might ")
 
@@ -70,7 +78,7 @@ def check(text, budget=6):
             current = line[3:].strip().lower()
             sections[current] = (number, [])
         elif current is not None:
-            sections[current][1].append(line)
+            sections[current][1].append((number, line))
     def find_section(word):
         for name, value in sections.items():
             if word in name:
@@ -85,32 +93,66 @@ def check(text, budget=6):
         errors.append("decisions section comes after findings; the "
                       "owner decides first, evidence after")
     elif decisions is not None:
-        bullets = [l for l in decisions[1]
+        bullets = [l for _, l in decisions[1]
                    if l.strip().startswith(("- ", "* "))]
-        if len(bullets) > 5:
-            errors.append("decisions section has %d items, max 5; "
-                          "batch the rest as defaults" % len(bullets))
+        if len(bullets) > OWNER_QUESTION_CAP:
+            errors.append("decisions section has %d items, max %d; "
+                          "batch the rest as defaults applied"
+                          % (len(bullets), OWNER_QUESTION_CAP))
     questions = find_section("question")
     if questions is not None:
         bullets = []
-        for line in questions[1]:
+        for _, line in questions[1]:
             if line.strip().startswith(("- ", "* ")):
                 bullets.append(line)
             elif bullets and line.strip():
                 bullets[-1] += " " + line.strip()
-        if len(bullets) > 5:
-            errors.append("owner questions: %d asked, max 5; decide "
-                          "with a stated default where being wrong is "
-                          "cheap, ask only what changes the decision"
-                          % len(bullets))
         for bullet in bullets:
             if "default" not in bullet.lower():
                 errors.append("owner question without a default: %s. "
                               "State what happens if the owner stays "
                               "silent" % bullet.strip()[:80])
+    # Count owner questions wherever they appear, not only in the
+    # questions section: bullets in that section count once each,
+    # and question marks in owner-addressed sections or bullets
+    # elsewhere count too. Interleaved questions are how the cap
+    # gets beaten while the questions section looks clean.
+    asked = []
+    section_name = ""
+    for number, line in enumerate(lines, 1):
+        if line.startswith("## "):
+            section_name = line[3:].strip().lower()
+            continue
+        stripped = line.strip()
+        if "question" in section_name:
+            if stripped.startswith(("- ", "* ")):
+                asked.append((number, stripped))
+            continue
+        marks = line.count("?")
+        if not marks:
+            continue
+        addressed = (
+            stripped.startswith(("- ", "* "))
+            or "owner" in section_name or "decision" in section_name
+            or re.search(r"\b(owner|you|your)\b", line, re.I))
+        if addressed:
+            asked.extend([(number, stripped)] * marks)
+    if len(asked) > OWNER_QUESTION_CAP:
+        errors.append("owner questions: %d asked, max %d; decide "
+                      "with a stated default where being wrong is "
+                      "cheap, ask only what changes the decision"
+                      % (len(asked), OWNER_QUESTION_CAP))
+    if decisions is not None:
+        early = [item for item in asked if item[0] < decisions[0]]
+        if early:
+            errors.append(
+                "owner question before the decisions section, line "
+                "%d: %s. Batch questions in one list at the very "
+                "end, after the decisions, never interleaved"
+                % (early[0][0], early[0][1][:80]))
     if findings is not None:
         blocks = []
-        for line in findings[1]:
+        for _, line in findings[1]:
             if line.strip().startswith(("- ", "* ")):
                 blocks.append(line)
             elif blocks and line.strip():
@@ -146,18 +188,105 @@ def check(text, budget=6):
     return errors
 
 
+def check_writing_package(text):
+    """Check a sendable document package against the same cap.
+
+    The sendable document comes first and carries zero owner
+    questions. After the divider, missing material facts are
+    listed once, at most three, phrased as stated assumptions
+    applied in the draft, not as questions.
+    """
+    errors = []
+    lines = text.splitlines()
+    divider = None
+    for number, line in enumerate(lines, 1):
+        stripped = line.strip()
+        if stripped == "---" or (
+                stripped.startswith("## ") and any(
+                    word in stripped.lower() for word in
+                    ("assumption", "checking apparatus",
+                     "open question"))):
+            divider = number
+            break
+    if divider is None:
+        return ["writing package has no divider between the "
+                "sendable document and the checking apparatus; "
+                "the owner must be able to delete the apparatus "
+                "in one cut"]
+    asked = 0
+    for number, line in enumerate(lines, 1):
+        if number >= divider:
+            break
+        lowered = line.lower()
+        marker = ("open question" in lowered
+                  or "[question" in lowered
+                  or "todo: ask" in lowered)
+        if marker or ("?" in line and re.search(
+                r"\bowner\b", line, re.I)):
+            asked += max(1, line.count("?"))
+            errors.append(
+                "owner question inside the sendable document, "
+                "line %d: %s. The sendable document carries zero "
+                "owner questions; state the assumption applied "
+                "and list it after the divider"
+                % (number, line.strip()[:80]))
+    assumptions = []
+    section_name = ""
+    for number, line in enumerate(lines, 1):
+        if number <= divider:
+            continue
+        if line.startswith("## "):
+            section_name = line[3:].strip().lower()
+            continue
+        stripped = line.strip()
+        if "?" in line:
+            asked += line.count("?")
+            errors.append(
+                "owner question after the divider, line %d: %s. "
+                "Phrase each missing fact as a stated assumption "
+                "applied in the draft, not as a question"
+                % (number, stripped[:80]))
+        if any(word in section_name for word in
+               ("assumption", "open question")):
+            if stripped.startswith(("- ", "* ")):
+                assumptions.append(stripped)
+            elif assumptions and stripped:
+                assumptions[-1] += " " + stripped
+    if len(assumptions) > OWNER_QUESTION_CAP:
+        errors.append("assumptions after the divider: %d listed, "
+                      "max %d; apply a stated default for the rest "
+                      "and move on"
+                      % (len(assumptions), OWNER_QUESTION_CAP))
+    for bullet in assumptions:
+        if not any(word in bullet.lower() for word in
+                   ("assumption", "default", "applied")):
+            errors.append("missing fact without a stated "
+                          "assumption applied: %s"
+                          % bullet[:80])
+    if asked > OWNER_QUESTION_CAP:
+        errors.append("owner questions: %d asked, max %d"
+                      % (asked, OWNER_QUESTION_CAP))
+    return errors
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("report", help="ship-check report, markdown")
     parser.add_argument("--budget", type=int, default=6,
                         help="max skills loaded, ship-check included")
+    parser.add_argument("--writing-package", action="store_true",
+                        help="check a sendable document package "
+                             "instead of a ship-check report")
     args = parser.parse_args(argv)
     path = Path(args.report)
     if not path.is_file():
         print("ERROR report does not exist: %s" % path)
         return 2
-    errors = check(path.read_text(encoding="utf-8", errors="replace"),
-                   budget=args.budget)
+    text = path.read_text(encoding="utf-8", errors="replace")
+    if args.writing_package:
+        errors = check_writing_package(text)
+    else:
+        errors = check(text, budget=args.budget)
     for error in errors:
         print("ERROR " + error)
     print("FAIL %d error(s)" % len(errors) if errors else "PASS no errors")
