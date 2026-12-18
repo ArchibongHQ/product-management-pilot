@@ -4,9 +4,9 @@
 
 Product Management Pilot is an agent skill collection to help product managers and founders who ship with coding agents decide what to build, build it, have a fresh agent review it, and release it to paying users, with evidence-backed proposals, clickable screens before code, and a release gate the owner signs.
 
-**Status:** v0.3.2, released 18 December 2026. 44 skills in 7 packs, 4 of them manual. Always-carried cost 1,269 estimated tokens. [Install](#install) · [Packs and skills](#packs-and-skills) · [Evidence and limits](#evidence-and-limits) · [What leaves your computer](#what-leaves-your-computer) · [Changelog](CHANGELOG.md) · [Releases](https://github.com/ArchibongHQ/product-management-pilot/releases)
+**Status:** v0.3.3, released 18 December 2026. 44 skills in 7 packs, 4 of them manual. Always-carried cost 1,269 estimated tokens. [Install](#install) · [Packs and skills](#packs-and-skills) · [Evidence and limits](#evidence-and-limits) · [What leaves your computer](#what-leaves-your-computer) · [Changelog](CHANGELOG.md) · [Releases](https://github.com/ArchibongHQ/product-management-pilot/releases)
 
-**New in v0.3.2:** owner questions capped at three across 15 skills with a checker to enforce it, CI fresh-install proof from the published zip on Windows, macOS and Ubuntu, and this README brought to the master template standard. Detail in [CHANGELOG.md](CHANGELOG.md). This line is updated at each release or removed.
+**New in v0.3.3:** evidence round 3 published in full. Owner questions are now below the comparison collection (26 against 35) and estimated tokens stayed at about half, but decision quality was slightly below it this round (4.50 against 4.58) and the stakeholder-update bar was missed, so issue #24 stays open. No skill changes. Detail in [CHANGELOG.md](CHANGELOG.md). This line is updated at each release or removed.
 
 Version 1 covers decide, build, review and release, and the pm-core pack adds discovery, prioritisation, metrics, experiments, roadmap and go-to-market.
 
@@ -36,7 +36,7 @@ You give it an idea, a working app, a bug report, or an honest "I do not know wh
 
 ## Current status
 
-Last verified: 18 December 2026, against release v0.3.2.
+Last verified: 18 December 2026, against release v0.3.3.
 
 | Area | State | Notes |
 | --- | --- | --- |
@@ -109,7 +109,7 @@ Pick the packs or single skills you want when the CLI asks, and pick the agents 
 
 This path needs no marketplace and no CLI. It works on any operating system.
 
-1. Download a per-pack zip, for example `product-management-pilot-product-0.3.2.zip`, or the full-collection zip `product-management-pilot-0.3.2.zip`, from the [releases page](https://github.com/ArchibongHQ/product-management-pilot/releases). Unzip it anywhere. The extracted folder is the collection, not your project.
+1. Download a per-pack zip, for example `product-management-pilot-product-0.3.3.zip`, or the full-collection zip `product-management-pilot-0.3.3.zip`, from the [releases page](https://github.com/ArchibongHQ/product-management-pilot/releases). Unzip it anywhere. The extracted folder is the collection, not your project.
 2. Make a folder for your idea or product if you do not have one, and open your agent there.
 3. Copy the skill folders you want into that project's skills directory. Inside the extracted collection, each pack folder holds a `skills/` folder, and each skill is one folder inside that. For the product pack alone, copy the folders inside `product/skills/`. Copy the whole folder, including any `references/` and `scripts/` inside it. Common destinations: `.claude/skills/` in a project or `~/.claude/skills/` for Claude Code, `.agents/skills/` in a project for Codex and agents that follow the shared convention.
 4. Restart the agent, or start a fresh session, so it reads the new descriptions.
@@ -327,7 +327,7 @@ AGENTS.md                              rules for agents working in this repo
 
 ## Roadmap
 
-Current release: **v0.3.2** (18 December 2026). The product management core pack shipped in version 0.2.0 as pm-core. Nothing removes a shipped skill without a major version and a migration note.
+Current release: **v0.3.3** (18 December 2026). The product management core pack shipped in version 0.2.0 as pm-core. Nothing removes a shipped skill without a major version and a migration note.
 
 **Next:** work driven by evidence, including the stakeholder-update quality gap that kept issue #24 open after round 3, a live install proof on a clean machine for the marketplace path, and fixes users report.
 

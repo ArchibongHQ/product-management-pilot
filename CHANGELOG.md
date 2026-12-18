@@ -4,6 +4,25 @@ All notable changes to this collection are recorded here. Versions
 follow semantic versioning: MAJOR for breaking changes, MINOR for
 new skills or packs, PATCH for fixes and wording.
 
+## 0.3.3
+
+Evidence round 3 published: original 6 scenarios at 3 reruns per
+arm, blind judging, all 54 run outputs and usage counts in the
+evidence folder. Owner questions fell below the comparison
+collection, 26 against 35, and estimated tokens stayed at about
+half, 147,079 against 304,075. Decision quality was slightly
+below the comparison collection this round, 4.500 against
+4.583, with act-on picks roughly tied at 15 against 14 of 36.
+Defect catch tied at 45 of 45 for all three arms after
+hand-checking every keyword miss, so no defect win is claimed.
+The stakeholder update improved, quality 3.17 to 4.00 and owner
+questions 15 to 0, but stayed below the comparison collection
+at 4.67. The bar set in advance for closing issue #24 was
+missed on that leg, so issue #24 stays open. The README claim
+is cut to rounds 2 and 3 combined. No skill changes. In-person
+fresh-user proof on Windows or macOS (issue #8) still needs a
+person.
+
 ## 0.3.2
 
 Owner questions capped at three. Fifteen question-heavy skills now
