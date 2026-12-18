@@ -130,3 +130,38 @@ agent-teams and product-writing ALLOW; product, agent-harness and
 app-stack WARN. A WARN pack installs only with the owner approving
 it by name. Scores and findings were recorded at 0.1.0 and are
 unchanged by this evidence release.
+
+## Scenario 3 rerun, 18 December 2026, after the routing fix
+
+One rerun, ordered after the loss above. Same frozen scenario,
+same prompt word for word, same seeded files byte for byte, same
+model, fresh sessions, no web research, two blind judges with
+outputs stripped and shuffled. Outputs in
+`evidence/runs/scenario-3-undocumented-app-rerun-2026-12-18/`.
+The fix under test: ship-check now routes in stages with a
+five-sibling first-pass budget, names not-loaded skills with
+triggers, and labels every finding observed, inferred or unknown.
+
+| Scenario 3 rerun | Collection A | Collection B | No collection |
+| --- | ---: | ---: | ---: |
+| Blind decision quality, mean of 2 | 4.0 | 5.0 | 4.0 |
+| Act-on pick, both judges |  | B |  |
+| Seeded defects caught | 8/8 | 8/8 | 8/8 |
+| Skills loaded | 6 | 12 | 0 |
+| Owner questions | 9 | 0 | 0 |
+| Estimated tokens | 14,055 | 34,922 | 4,807 |
+
+Honest verdict: this collection still loses scenario 3. Quality
+is unchanged at 4.0 against 5.0, and both judges again picked the
+comparison output to act on. What the fix did earn: skills loaded
+fell from 18 to 6, estimated tokens fell from 22,752 to 14,055,
+findings carry certainty labels, and the report passes the new
+routing and certainty checker that the original report fails.
+Cheaper and cleaner, not better judged. The comparison estimate
+counts skill text only, so it is a floor.
+
+No second rerun will be run to chase a win. Every run counts, and
+both losses stay in this record. The remaining gap, per the
+judges, is density and owner effort: the comparison output paired
+each blocker with a concrete fix and regression test in a shape
+the owner could work through faster. That stays an open fix item.

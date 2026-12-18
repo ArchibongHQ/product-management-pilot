@@ -39,6 +39,52 @@ by assertion.
 If an input is missing, say which one. Do the parts that do not need
 it. Mark the rest as not checked. Never fill a gap with a guess.
 
+## Routing budget: load few, in stages
+
+Loading every skill that might apply is not a check. It is a token
+bill, and it buries the findings that matter. Route in stages:
+
+1. Triage first, with no sibling skill loaded. Read the target as
+   supplied. Name the surfaces actually present: code, config,
+   data, payments, accounts, public pages, operations records.
+2. Load at most five sibling skills beyond this one for the first
+   pass, each named with the evidence that calls for it. For an
+   undocumented app that is usually document-app, code-review and
+   static-audit. Add intended-vs-implemented only when a brief or
+   promise exists to compare against. Add a domain skill only when
+   a finding needs depth the audit cannot give, one at a time.
+3. Stage the rest by trigger, not by habit. independent-review
+   loads when there are fixes to re-review, or a release candidate
+   to clear. shipping-artifacts and release-gate load when a
+   release is actually being decided. test-harness and
+   derive-tests load when tests exist or are being written.
+4. Name what was not loaded and the trigger that would load it, in
+   the report. A skill not loaded for a stated reason is a
+   decision. A skill loaded with no reason is waste.
+5. If the first pass shows the budget was wrong, say so, load the
+   next skill for the named finding, and record the change. The
+   budget is a routing discipline, not a blindfold.
+
+## Certainty: observed, inferred, unknown
+
+Every finding carries one certainty label, beside its severity:
+
+- Observed: seen in the material supplied, with the location a
+  second person could open. State it plainly.
+- Inferred: follows if a stated assumption holds. State the
+  assumption in the same breath as the finding.
+- Unknown: the supplied copy cannot prove it either way. Name what
+  would prove it, and who can supply that proof.
+
+Conditional evidence is never stated as certain. A key sitting in
+a repo is observed. Whether it is live, rotated or already used
+by someone else is unknown from the copy alone: say unknown, and
+treat it as live until the owner proves rotation. The same shape
+holds everywhere: what the copy shows, what it suggests, and what
+it cannot show are three different lines in the report. Name the
+upstream unknowns the verdict depends on, so the owner can see
+which answers would change the verdict.
+
 ## Steps, in order
 
 1. Freeze the target. Record the build identifier and the time.
@@ -85,8 +131,12 @@ change is wording only means it is not. Run the round.
 
 - Verdict first: ready to sign, not ready, or ready with named risks.
 - The build checked, and the time the check ran.
+- Skills loaded, each with the evidence that called for it, and
+  skills not loaded with the trigger that would load them.
 - One line per step: done with evidence, failed, or not checked.
-- Findings by severity, each with where it is and what to do.
+- Findings by severity and certainty (observed, inferred or
+  unknown), each with where it is and what to do. Unknowns that
+  could change the verdict are named as their own list.
 - Skips taken, with the owner agreement for each.
 - What still needs a live check after promotion.
 - The exact decision asked of the owner.
@@ -106,6 +156,10 @@ confident one.
 - Letting a deadline lower a severity. Deadlines change scope or
   date. They do not change what a defect does to users.
 - Reporting sent, deployed or live when only merged is true.
+- Loading every skill in the collection to look thorough. Route
+  by evidence, in stages, and name what stayed unloaded.
+- Stating a conditional finding as certain because it sounds
+  stronger. Strength is the label matching the evidence.
 
 ## Stop and ask the owner
 

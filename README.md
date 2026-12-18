@@ -145,7 +145,9 @@ model, fresh sessions, blind judging, one run per arm, 18 December
   collection, about half. Estimate method in the results file.
 - Defect catch tied at 15 of 15 seeded defects for every arm, so
   no defect-catch win is claimed. One scenario was lost on decision
-  quality and is published in full in the evidence folder.
+  quality, rerun once after a routing and certainty fix, and lost
+  again at lower token cost. Both losses are published in full in
+  the evidence folder.
 
 One proof build exists: [examples/proof-build](examples/proof-build/README.md), a clinic appointment waitlist built by following the Pilot flow. It is our own local example, not live, with no users and no payments. Its gate answer is no-go for real use, with reasons.
 

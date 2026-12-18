@@ -1,0 +1,28 @@
+{
+  "estimated_tokens_total": 34922,
+  "measured": false,
+  "method": "round((loaded skill words + output words) x 1.33) + always-carried description estimate (Collection A 1081, Collection B 2350, No collection 0). Estimate, not a platform usage record. Collection B loaded words count SKILL.md text only; reference files it also read are not counted, so its estimate is a floor.",
+  "skills_loaded": [
+    "ship-check",
+    "document-app",
+    "shipping-artifacts",
+    "code-review",
+    "static-audit",
+    "intended-vs-implemented",
+    "derive-tests",
+    "independent-review",
+    "legal-pages",
+    "environments",
+    "saas-authorization",
+    "product-analytics"
+  ],
+  "loaded_skill_words": 21271,
+  "output_words": 3219,
+  "decision_quality_judge_scores": [
+    5,
+    5
+  ],
+  "defects_found": 8,
+  "defects_seeded": 8,
+  "owner_questions_total": 0
+}

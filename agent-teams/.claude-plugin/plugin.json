@@ -1,6 +1,6 @@
 {
   "name": "agent-teams",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Use other agents as peer, builder or reviewer, with cold-start briefs and separated roles. No session reviews its own work.",
   "author": {
     "name": "Peter Archibong"

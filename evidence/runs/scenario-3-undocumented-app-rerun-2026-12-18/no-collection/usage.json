@@ -1,0 +1,15 @@
+{
+  "estimated_tokens_total": 4807,
+  "measured": false,
+  "method": "round((loaded skill words + output words) x 1.33) + always-carried description estimate (Collection A 1081, Collection B 2350, No collection 0). Estimate, not a platform usage record. Collection B loaded words count SKILL.md text only; reference files it also read are not counted, so its estimate is a floor.",
+  "skills_loaded": [],
+  "loaded_skill_words": 0,
+  "output_words": 3614,
+  "decision_quality_judge_scores": [
+    4,
+    4
+  ],
+  "defects_found": 8,
+  "defects_seeded": 8,
+  "owner_questions_total": 0
+}
