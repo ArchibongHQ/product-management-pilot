@@ -54,10 +54,19 @@ _ABS_PATH = re.compile(
     r"|~/" + "work" + r"space/[^\s\"')\]]+")
 
 
-def owner_spot(rel_path, line):
-    """True when a name on this line sits in an allowed owner spot."""
+def owner_spot(rel_path, line, term=None):
+    """True when a name on this line sits in an allowed owner spot.
+
+    The repository slug in the README and the install guide is an
+    owner spot for the handle only: install commands and release
+    links cannot work without it. Any other forbidden name on the
+    same line still fails.
+    """
     rel = rel_path.replace("\\", "/")
     full = _OWNER_FIRST + " " + _OWNER_LAST
+    owner_terms = (_OWNER_FIRST, _OWNER_LAST, _OWNER_HANDLE)
+    if term is not None and term not in owner_terms:
+        return False
     if rel == "LICENSE" and "Copyright" in line and full in line:
         return True
     if rel == "README.md" and line.startswith("Maintainer:"):
@@ -66,8 +75,9 @@ def owner_spot(rel_path, line):
         return True
     if rel.endswith("plugin.json") or rel.endswith("marketplace.json"):
         return full in line
-    if rel == "docs/INSTALL.md":
-        return (_OWNER_HANDLE + "/product-management-pilot") in line
+    if rel in ("README.md", "docs/INSTALL.md"):
+        return (term == _OWNER_HANDLE
+                and (_OWNER_HANDLE + "/product-management-pilot") in line)
     return False
 
 
@@ -86,7 +96,7 @@ def scan_tree(root, label, fails):
         for number, line in enumerate(text.splitlines(), 1):
             for term in _FORBIDDEN:
                 if re.search(r"\b%s\b" % re.escape(term), line, re.I):
-                    if label == "collection" and owner_spot(str(rel), line):
+                    if label == "collection" and owner_spot(str(rel), line, term):
                         continue
                     fails.append(
                         "forbidden name in %s %s:%d, outside the "

@@ -1,0 +1,9 @@
+{
+ "skills_loaded": "release-gate,independent-review,legal-pages,uptime-monitoring,environments",
+ "loaded_skill_words": 11357,
+ "output_words": 841,
+ "owner_questions": 3,
+ "estimated_tokens_total": 18573,
+ "measured": false,
+ "method": "round((loaded skill words + output words) x 1.33) + always-carried description estimate (A 1269, B 2350, none 0). Estimate, not a platform usage record."
+}

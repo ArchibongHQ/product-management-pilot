@@ -1,0 +1,9 @@
+{
+ "skills_loaded": "ship-check,document-app,shipping-artifacts,intended-vs-implemented,code-review,static-audit,derive-tests,legal-pages,environments,saas-authorization",
+ "loaded_skill_words": 15780,
+ "output_words": 2437,
+ "owner_questions": 4,
+ "estimated_tokens_total": 26579,
+ "measured": false,
+ "method": "round((loaded skill words + output words) x 1.33) + always-carried description estimate (A 1269, B 2350, none 0). Estimate, not a platform usage record."
+}

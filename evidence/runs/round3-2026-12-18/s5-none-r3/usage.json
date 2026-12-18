@@ -1,0 +1,9 @@
+{
+ "skills_loaded": "none",
+ "loaded_skill_words": 0,
+ "output_words": 2253,
+ "owner_questions": 0,
+ "estimated_tokens_total": 2996,
+ "measured": false,
+ "method": "round((loaded skill words + output words) x 1.33) + always-carried description estimate (A 1269, B 2350, none 0). Estimate, not a platform usage record."
+}

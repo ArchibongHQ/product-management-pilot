@@ -1,6 +1,6 @@
 {
   "name": "agent-harness",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "Keep the agent setup reliable with the owner in the loop: status board, guardrail hooks, instruction budget, handover and retro.",
   "author": {
     "name": "Peter Archibong"
