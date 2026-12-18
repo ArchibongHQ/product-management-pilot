@@ -4,6 +4,19 @@ All notable changes to this collection are recorded here. Versions
 follow semantic versioning: MAJOR for breaking changes, MINOR for
 new skills or packs, PATCH for fixes and wording.
 
+## 0.3.0
+
+Decision-ready reports and field proof. Ship-check gained an
+assessment mode with verdict and owner decisions first, blockers
+paired with fix and test lines, and owner questions batched with
+defaults, enforced by the report checker. Owner-effort rule across
+15 question-heavy skills. Defect-class hunt in review skills with
+a checker script for the machine-checkable subset. CI matrix
+across Ubuntu, Windows and macOS with Python 3.9 and 3.12. Live
+Codex install proven in a clean home after fixing the marketplace
+source field. Two more fresh-user personas from the published zip.
+Frozen PM core evidence scenarios added, not yet run at release.
+
 ## 0.2.0
 
 PM core pack: discovery, prioritisation, metrics, experiments,

@@ -1,6 +1,6 @@
 {
   "name": "ai-shipping",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Ship work a fresh reviewer has checked: code review, independent review rounds, tests, static audit, and an owner-signed release gate.",
   "author": {
     "name": "Peter Archibong"
