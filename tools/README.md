@@ -38,6 +38,9 @@ opt-in. No house style is imposed on your product or writing.
 - `newcomer_pass.py` plans and scores one-screen-per-turn passes.
 - `contrast.py` reports WCAG contrast ratios.
 - `check_mcp_package.py` validates an MCP package manifest shape.
+- `check_ship_report.py` checks a ship-check report, or with
+  `--writing-package` a sendable document package, against the
+  owner question cap: at most three, batched at the end.
 - `windows_probe.py` reports Windows shell traps in a command.
 
 ## Tests
