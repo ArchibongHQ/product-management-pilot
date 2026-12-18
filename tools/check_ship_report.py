@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
-"""Check a ship-check report for routing budget and certainty.
+"""Check a ship-check report is decision-ready, not a wall.
 
-Two rules a report can be checked for mechanically:
+Rules a report can be checked for mechanically: verdict first,
+owner decisions before findings (at most five), every critical
+or high finding paired with a fix and a regression test, owner
+questions batched at the end (at most five, each with the
+default that applies if the owner stays silent), plus:
 
 1. Routing budget. The report names the skills it loaded on a
    "Skills loaded:" line. Loading everything is not a check, it
@@ -54,6 +58,70 @@ def check(text, budget=6):
             "Load the few skills the evidence calls for and name the "
             "rest as not loaded, with the trigger that would load them"
             % (len(loaded), budget))
+    lines = text.splitlines()
+    head = "\n".join(lines[:15]).lower()
+    if "verdict:" not in head:
+        errors.append("report has no verdict in its first 15 lines; "
+                      "lead with the verdict, evidence after")
+    sections = {}
+    current = None
+    for number, line in enumerate(lines, 1):
+        if line.startswith("## "):
+            current = line[3:].strip().lower()
+            sections[current] = (number, [])
+        elif current is not None:
+            sections[current][1].append(line)
+    def find_section(word):
+        for name, value in sections.items():
+            if word in name:
+                return value
+        return None
+    decisions = find_section("decision")
+    findings = find_section("finding")
+    if decisions is None:
+        errors.append("report has no decisions section; name the few "
+                      "decisions the owner must make, before findings")
+    elif findings is not None and decisions[0] > findings[0]:
+        errors.append("decisions section comes after findings; the "
+                      "owner decides first, evidence after")
+    elif decisions is not None:
+        bullets = [l for l in decisions[1]
+                   if l.strip().startswith(("- ", "* "))]
+        if len(bullets) > 5:
+            errors.append("decisions section has %d items, max 5; "
+                          "batch the rest as defaults" % len(bullets))
+    questions = find_section("question")
+    if questions is not None:
+        bullets = []
+        for line in questions[1]:
+            if line.strip().startswith(("- ", "* ")):
+                bullets.append(line)
+            elif bullets and line.strip():
+                bullets[-1] += " " + line.strip()
+        if len(bullets) > 5:
+            errors.append("owner questions: %d asked, max 5; decide "
+                          "with a stated default where being wrong is "
+                          "cheap, ask only what changes the decision"
+                          % len(bullets))
+        for bullet in bullets:
+            if "default" not in bullet.lower():
+                errors.append("owner question without a default: %s. "
+                              "State what happens if the owner stays "
+                              "silent" % bullet.strip()[:80])
+    if findings is not None:
+        blocks = []
+        for line in findings[1]:
+            if line.strip().startswith(("- ", "* ")):
+                blocks.append(line)
+            elif blocks and line.strip():
+                blocks[-1] += " " + line.strip()
+        for block in blocks:
+            lowered = block.lower()
+            if any(w in lowered for w in ("critical", "high")):
+                if "fix:" not in lowered or "test:" not in lowered:
+                    errors.append(
+                        "blocker finding without a fix and a "
+                        "regression test: %s" % block.strip()[:80])
     in_findings = False
     for number, line in enumerate(text.splitlines(), 1):
         if line.startswith("## "):

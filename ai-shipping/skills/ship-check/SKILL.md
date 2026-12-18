@@ -85,6 +85,18 @@ it cannot show are three different lines in the report. Name the
 upstream unknowns the verdict depends on, so the owner can see
 which answers would change the verdict.
 
+## Two modes
+
+Assessment: the owner asks where things stand, often before
+charging or handing over, with no release candidate. Run triage
+and the first pass only. Do not run independent-review,
+shipping-artifacts or release-gate unless a finding triggers
+them; name the trigger instead. The verdict answers the owner's
+actual line, for example "not ready to charge strangers", and
+separates what blocks that line from what can wait.
+
+Release: a candidate is being promoted. Run the full steps.
+
 ## Steps, in order
 
 1. Freeze the target. Record the build identifier and the time.
@@ -127,19 +139,56 @@ change is wording only means it is not. Run the round.
 - Low: cosmetic faults, unclear wording, small friction.
 - Note: an observation worth recording, with no action needed now.
 
-## Output shape
+## Output shape: decision-ready, not a wall
 
-- Verdict first: ready to sign, not ready, or ready with named risks.
-- The build checked, and the time the check ran.
-- Skills loaded, each with the evidence that called for it, and
-  skills not loaded with the trigger that would load them.
-- One line per step: done with evidence, failed, or not checked.
-- Findings by severity and certainty (observed, inferred or
-  unknown), each with where it is and what to do. Unknowns that
-  could change the verdict are named as their own list.
-- Skips taken, with the owner agreement for each.
-- What still needs a live check after promotion.
-- The exact decision asked of the owner.
+The owner reads the first screen and decides. Evidence follows
+for anyone who wants to audit it. A report the owner must excavate
+has failed, however complete it is.
+
+1. Verdict in the first lines: ready to sign, not ready, or ready
+   with named risks, plus the one line that says why. Name the
+   build checked and the time.
+2. Decisions for the owner, next, at most five. Each decision in
+   plain words, your recommendation, and the default that applies
+   if the owner stays silent. If there are no decisions, say so.
+3. Blockers as a short table or list. Every critical or high
+   finding paired, in the same block, with its concrete fix and
+   the regression test that proves the fix: "Fix:" and "Test:"
+   lines a builder could pick up without asking anything.
+4. Findings by severity and certainty (observed, inferred or
+   unknown), each with where it is. Unknowns that could change
+   the verdict are their own short list.
+5. Owner questions last, batched, at most five, each with its
+   default. Unknowns with a safe default are stated as defaults
+   applied, not asked as questions.
+6. Appendix, only if needed: skills loaded with the evidence that
+   called for each, skills not loaded with their triggers, one
+   line per step (done with evidence, failed, not checked),
+   skips with owner agreement, live checks still owed.
+
+Length discipline: the verdict and decisions fit one screen.
+The whole report targets under 2,500 words for an assessment and
+under 1,500 for a release check. Detail that does not change a
+decision goes in the appendix or a linked record, compressed.
+Run tools/check_ship_report.py on the draft where the tools are
+installed; it enforces verdict first, decisions before findings,
+fix and test on blockers, and the question budget.
+
+## Owner effort: ask less, decide more
+
+The owner's attention is the scarcest input. Spend it only where
+it changes the outcome:
+
+- Never ask what the supplied files, records or earlier answers
+  already answer. Read first, ask after.
+- Where the cost of being wrong is low and reversible, decide,
+  state the default you applied, and move on. Silence then means
+  agreement, and the owner can reverse it in one line.
+- Batch the questions that remain into one short list at the end,
+  at most five, each with the default that applies if the owner
+  stays silent and what answer would change your recommendation.
+- A question with no decision riding on it is not a question.
+  It is a note. Write it as one.
 
 ## Quality bar
 

@@ -8,18 +8,35 @@ TOOLS = Path(__file__).resolve().parent.parent
 
 CLEAN = """# Ship check: bakery till app
 
+Verdict: not ready to charge strangers. Two blockers below.
+
 Skills loaded: ship-check, document-app, static-audit
 Skills not loaded: release-gate (no release candidate yet)
+
+## Decisions for the owner
+
+- Rotate the database key this week. Default if silent: treat the
+  key as live and block charging until rotation is proven.
+- Approve server-side totals before charging. Default: block.
 
 ## Findings
 
 - Critical, observed: a database key sits in config/production.py.
   Whether it is live is unknown from the supplied copy. Treat it
   as live until the owner proves it was rotated.
+  Fix: rotate the key and move it to the secret store.
+  Test: a scan of the repo finds no key, and the old key is refused.
 - High, inferred: invoice totals can be set by the browser, if the
   server trusts the posted total as the code suggests.
+  Fix: recompute totals on the server from stored line items.
+  Test: a posted total that disagrees is rejected or corrected.
 - Medium, unknown: backups may not restore. No restore record was
   supplied, so this cannot be proven either way from the copy.
+
+## Owner questions
+
+- Has the key ever been shared outside the team? Default: assume
+  yes and rotate either way.
 """
 
 
@@ -62,6 +79,48 @@ class ShipReportTests(unittest.TestCase):
         result = self.check(text)
         self.assertEqual(result.returncode, 1, result.stdout)
         self.assertIn("certainty", result.stdout)
+
+    def test_verdict_must_lead(self):
+        text = CLEAN.replace("Verdict: not ready to charge strangers. "
+                             "Two blockers below.\n\n", "")
+        result = self.check(text)
+        self.assertEqual(result.returncode, 1, result.stdout)
+        self.assertIn("verdict", result.stdout.lower())
+
+    def test_decisions_before_findings(self):
+        head, rest = CLEAN.split("## Decisions for the owner", 1)
+        decisions, findings = rest.split("## Findings", 1)
+        text = (head + "## Findings" + findings.split(
+            "## Owner questions")[0]
+            + "## Decisions for the owner" + decisions)
+        result = self.check(text)
+        self.assertEqual(result.returncode, 1, result.stdout)
+        self.assertIn("decisions", result.stdout.lower())
+
+    def test_blocker_without_fix_and_test_caught(self):
+        text = CLEAN.replace(
+            "  Fix: rotate the key and move it to the secret store.\n"
+            "  Test: a scan of the repo finds no key, and the old key "
+            "is refused.\n", "")
+        result = self.check(text)
+        self.assertEqual(result.returncode, 1, result.stdout)
+        self.assertIn("fix", result.stdout.lower())
+
+    def test_too_many_owner_questions_caught(self):
+        extra = "".join(
+            "- Question %d? Default: proceed.\n" % n for n in range(6))
+        result = self.check(CLEAN + extra)
+        self.assertEqual(result.returncode, 1, result.stdout)
+        self.assertIn("owner questions", result.stdout.lower())
+
+    def test_question_without_default_caught(self):
+        text = CLEAN.replace(
+            "- Has the key ever been shared outside the team? Default: "
+            "assume\n  yes and rotate either way.",
+            "- Has the key ever been shared outside the team?")
+        result = self.check(text)
+        self.assertEqual(result.returncode, 1, result.stdout)
+        self.assertIn("default", result.stdout.lower())
 
     def test_conditional_stated_as_certain_caught(self):
         text = CLEAN.replace(
