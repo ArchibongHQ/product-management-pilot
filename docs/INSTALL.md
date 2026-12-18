@@ -1,8 +1,8 @@
 # Install Product Management Pilot
 
-Pick the path for your agent. Every path installs the same 6 packs and 38 skills. You can install one pack or all six. Start with `product` and `ai-shipping` if you are not sure.
+Pick the path for your agent. Every path installs the same 6 packs and 38 skills. You can install one pack or all six. Start with `product` and `ai-shipping` if you are not sure. If you only have an idea and no code yet, install `product` alone first.
 
-Whoever you are, this works the same: any product manager, founder or designer, any industry, country, currency and team size, on Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Copilot, Windsurf, or any agent that reads SKILL.md folders, on any operating system and any stack. The hosted and self-hosted profiles in the app-stack pack are starting points, not a required stack. You bring your own accounts and keys, and you enter keys where a skill says, never in chat. Nothing phones home. There is no telemetry and no account with us. Config lives in your own repository, and every default is documented and changeable.
+Whoever you are, this works the same: any product manager, founder, designer or owner of a small business or practice, any industry, country, currency and team size, on Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Copilot, Windsurf, or any agent that reads SKILL.md folders, on any operating system and any stack. The hosted and self-hosted profiles in the app-stack pack are starting points, not a required stack. You bring your own accounts and keys, and you enter keys where a skill says, never in chat. Nothing phones home. There is no telemetry and no account with us. Config lives in your own repository, and every default is documented and changeable.
 
 ## One-prompt install
 
@@ -16,7 +16,7 @@ I say otherwise. Then run the doctor check and show me the result.
 Do not ask me for any key, token or password in chat.
 ```
 
-If the agent asks about scope, the choices are below. If it cannot run commands, use the copy-by-hand path.
+If the agent asks about scope, the choices are below. If it cannot run commands, use the copy-by-hand path. No project yet? Make a new folder for the idea, open your agent in that folder, and install there. That folder is your project.
 
 ## Claude Code
 
@@ -73,14 +73,14 @@ Pick the packs or single skills you want when the CLI asks, and pick the agents 
 
 ## Copy by hand
 
-This path always works, on any operating system, with no tooling.
+This path always works, on any operating system. Copying needs no tooling. The check in step 4 uses Python, and your agent can run it for you.
 
-1. Download a pack zip or the full-collection zip from the GitHub Release, or clone the repo.
-2. Copy the skill folders you want into your agent's skills directory. Each skill is one folder with a `SKILL.md` file inside. Copy the whole folder, including any `references/` and `scripts/` inside it.
+1. Download a pack zip or the full-collection zip from the GitHub Release, or clone the repo. Unzip it anywhere, for example your Downloads folder. The extracted folder is the collection, not your project. Files named `AGENTS.md`, `evidence/` and `examples/` are for people changing or checking the collection. Ignore them.
+2. Make a folder for your idea or product if you do not have one, and open your agent there. Copy the skill folders you want into that project's skills directory (next paragraph). Each skill is one folder with a `SKILL.md` file inside. Copy the whole folder, including any `references/` and `scripts/` inside it.
 3. Restart the agent, or start a fresh session, so it reads the new descriptions.
 4. Run the doctor check below.
 
-Common skills directories: `.claude/skills/` in a project or `~/.claude/skills/` for Claude Code, `.agents/skills/` for agents that follow the shared convention. If you are not sure, check your agent's docs for where it reads SKILL.md folders. The folders themselves do not change between agents.
+Common skills directories: `.claude/skills/` in a project or `~/.claude/skills/` for Claude Code, `.agents/skills/` in a project for Codex and agents that follow the shared convention. If you are not sure, check your agent's docs for where it reads SKILL.md folders. The folders themselves do not change between agents.
 
 ## Your first prompt
 
@@ -95,7 +95,7 @@ Four skills start only when you start them: `start-here`, `ship-check`, `handove
 
 ## Doctor check
 
-After installing, run the doctor. It checks that packs are present, manifests are valid, scripts run, versions match, and a reviewer agent family is available for fresh-agent review.
+After installing, run the doctor, or ask your agent to run it and show you the result. The `tools/` folder sits in the extracted collection folder, so run the command from inside that folder, or give the full path to `tools/doctor.py`. It checks that packs are present, manifests are valid, scripts run, versions match, and a reviewer agent family is available for fresh-agent review. A reviewer family is a second agent that can review work fresh. If the doctor warns that some reviewer tools are missing but the agent you use was found, you can ignore that warning. On Windows the Python command is often `python`, not `python3`.
 
 ```bash
 python3 tools/doctor.py .
@@ -107,7 +107,7 @@ Run it from the repo root, or point it at your install folder:
 python3 tools/doctor.py /path/to/your/install
 ```
 
-A clean result prints one line per check and ends with a `SUMMARY` line: PASS, or WARN when only a reviewer tool is missing. Any failure names the pack or file that failed. If you already run other skills, also run the trigger-collision check. It flags two installed skills claiming the same work, so you can keep the one you trust and drop the other:
+A clean result prints one line per check and ends with a `SUMMARY` line: PASS, or WARN when only a reviewer tool is missing or a copied pack holds no Python scripts. Both warnings are harmless. Any failure names the pack or file that failed. If you already run other skills, also run the trigger-collision check. It flags two installed skills claiming the same work, so you can keep the one you trust and drop the other:
 
 ```bash
 python3 tools/trigger_collisions.py product ai-shipping agent-teams agent-harness app-stack product-writing

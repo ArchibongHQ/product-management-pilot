@@ -64,6 +64,8 @@ def check(root, reviewers=REVIEWERS, copied=False):
                 fails.append("script does not compile: %s (%s)" % (script, exc.msg))
     if scripts:
         oks.append("%d Python script(s) checked" % len(scripts))
+    elif copied:
+        oks.append("no Python scripts in this copied install, none needed")
     else:
         warns.append("no Python scripts found under %s" % root)
     oks.append("platform %s, Python %s"
