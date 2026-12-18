@@ -10,31 +10,49 @@ permissions:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    # Matrix trim, named on purpose: the full grid is 3 operating
+    # systems by 2 Python versions. Python-version differences are
+    # cheapest to catch on Ubuntu, so both 3.9 (the documented floor)
+    # and 3.12 run there. Windows and macOS run 3.12 only: their job
+    # is catching path, shell and line-ending assumptions in the
+    # tools, and a second Python on each would mostly repeat the
+    # Ubuntu 3.9 result. Node 20 everywhere, the documented floor.
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python-version: "3.9"
+          - os: ubuntu-latest
+            python-version: "3.12"
+          - os: windows-latest
+            python-version: "3.12"
+          - os: macos-latest
+            python-version: "3.12"
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python-version }}
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
+      # `python`, not `python3`: setup-python puts `python` on PATH on
+      # every operating system, and Windows has no `python3` by default.
       - name: Unit tests
-        run: python3 -m unittest discover -s tools/tests
+        run: python -m unittest discover -s tools/tests
       - name: Validate collection and prose scan
-        run: python3 tools/validate.py . --ban-dashes
+        run: python tools/validate.py . --ban-dashes
       - name: Token cost within cap
-        run: python3 tools/token_cost.py .
+        run: python tools/token_cost.py .
       - name: Doctor
-        run: python3 tools/doctor.py .
+        run: python tools/doctor.py .
       - name: Trigger collisions
-        run: python3 tools/trigger_collisions.py product ai-shipping agent-teams agent-harness app-stack product-writing
+        run: python tools/trigger_collisions.py product ai-shipping agent-teams agent-harness app-stack product-writing pm-core
+      # A Python script, not a shell loop: the loop broke on Windows.
       - name: Node syntax checks
-        run: |
-          for f in $(find . -name '*.mjs' -o -name '*.cjs' | sort); do
-            echo "node --check $f"
-            node --check "$f"
-          done
+        run: python tools/node_syntax_check.py .
       - name: Owner page test
         run: node agent-harness/skills/flight-deck/tools/test_owner_page.cjs
       - name: Proof build check
