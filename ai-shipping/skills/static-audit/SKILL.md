@@ -121,6 +121,19 @@ finding needs your intuition to locate, it is not finished. If
 the audit covered part of the tree, the report says part, in the
 first paragraph, not the last.
 
+## Defect classes to hunt
+
+Beyond the change itself, probe the classes that hide: silent
+data loss on partial failure, auth boundaries checked only in
+the page, money in floating point or trusted from the browser,
+naive local time, migrations the previous release cannot read,
+secrets in code or logs, unsigned webhooks, retries with no
+idempotency key, deletion that orphans records, backups never
+restored. Where the tools are installed, run
+tools/check_defect_classes.py first and confirm or dismiss each
+hit with evidence. Name the classes probed and the ones the
+surface does not touch.
+
 ## Traps
 
 - Trusting framework defaults you never verified in this config.
