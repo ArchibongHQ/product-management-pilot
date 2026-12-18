@@ -42,8 +42,8 @@ An app nobody watches fails in silence. Monitoring turns an outage into a known 
 ## Provider profiles
 
 State the job, checks and traps first. Then pick a profile.
-Full detail: `../../references/hosted-profile.md` and
-`../../references/self-hosted-profile.md`.
+Full detail: `references/hosted-profile.md` and
+`references/self-hosted-profile.md`.
 
 Hosted profile:
 - A managed uptime checker is one role. Any provider with outside checks and phone alerts fits.

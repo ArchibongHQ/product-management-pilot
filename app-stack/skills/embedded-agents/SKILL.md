@@ -44,8 +44,8 @@ An embedded agent acts inside a customer's workspace, with their data and someti
 ## Provider profiles
 
 State the job, checks and traps first. Then pick a profile.
-Full detail: `../../references/hosted-profile.md` and
-`../../references/self-hosted-profile.md`.
+Full detail: `references/hosted-profile.md` and
+`references/self-hosted-profile.md`.
 
 Hosted profile:
 - Managed model APIs are one role. Confirm what data the provider keeps.

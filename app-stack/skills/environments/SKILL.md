@@ -42,8 +42,8 @@ Most production accidents are environment accidents: a test script with live key
 ## Provider profiles
 
 State the job, checks and traps first. Then pick a profile.
-Full detail: `../../references/hosted-profile.md` and
-`../../references/self-hosted-profile.md`.
+Full detail: `references/hosted-profile.md` and
+`references/self-hosted-profile.md`.
 
 Hosted profile:
 - Use separate provider projects per environment, with billing alerts on each.

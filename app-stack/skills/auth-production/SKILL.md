@@ -43,8 +43,8 @@ Auth proves who someone is and keeps that proof safe. Weak recovery or loose ses
 ## Provider profiles
 
 State the job, checks and traps first. Then pick a profile.
-Full detail: `../../references/hosted-profile.md` and
-`../../references/self-hosted-profile.md`.
+Full detail: `references/hosted-profile.md` and
+`references/self-hosted-profile.md`.
 
 Hosted profile:
 - A managed auth service gives sessions, recovery and social sign in as one role.

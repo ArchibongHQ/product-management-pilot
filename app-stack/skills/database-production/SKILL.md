@@ -43,8 +43,8 @@ The database is the business memory. Code can be rebuilt in an afternoon. Lost c
 ## Provider profiles
 
 State the job, checks and traps first. Then pick a profile.
-Full detail: `../../references/hosted-profile.md` and
-`../../references/self-hosted-profile.md`.
+Full detail: `references/hosted-profile.md` and
+`references/self-hosted-profile.md`.
 
 Hosted profile:
 - Use the managed backup and point in time restore options, then still prove a restore.
