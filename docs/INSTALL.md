@@ -2,7 +2,7 @@
 
 Pick the path for your agent. Every path installs the same 7 packs and 44 skills. You can install one pack or all seven. Start with `product` and `ai-shipping` if you are not sure. If you only have an idea and no code yet, install `product` alone first.
 
-Whoever you are, this works the same: any product manager, founder, designer or owner of a small business or practice, any industry, country, currency and team size, on Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Copilot, Windsurf, or any agent that reads SKILL.md folders, on any operating system and any stack. The hosted and self-hosted profiles in the app-stack pack are starting points, not a required stack. You bring your own accounts and keys, and you enter keys where a skill says, never in chat. Nothing phones home. There is no telemetry and no account with us. Config lives in your own repository, and every default is documented and changeable.
+Whoever you are, this works the same: any product manager, founder, designer, administrator, team lead, or owner of a small business or practice, any industry, country, currency and team size, on Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Copilot, Windsurf, or any agent that reads SKILL.md folders, on any operating system and any stack. The hosted and self-hosted profiles in the app-stack pack are starting points, not a required stack. You pick a profile when you start building, not at the idea stage: add the app-stack pack then, and each of its skills carries both profiles in its own `references/` folder (`hosted-profile.md` for managed services, `self-hosted-profile.md` for one server you run). Pick one profile per app, or mix by role. You bring your own accounts and keys, and you enter keys where a skill says, never in chat. Nothing phones home. There is no telemetry and no account with us. Config lives in your own repository, and every default is documented and changeable.
 
 ## One-prompt install
 
@@ -26,7 +26,7 @@ Add the marketplace once:
 /plugin marketplace add ArchibongHQ/product-management-pilot
 ```
 
-Install packs. Replace `product` with any pack name: `product`, `ai-shipping`, `agent-teams`, `agent-harness`, `app-stack`, `product-writing`.
+Install packs. Replace `product` with any pack name: `product`, `ai-shipping`, `agent-teams`, `agent-harness`, `app-stack`, `product-writing`, `pm-core`.
 
 ```text
 /plugin install product@product-management-pilot
@@ -55,15 +55,16 @@ Add the marketplace and install packs:
 ```bash
 codex plugin marketplace add ArchibongHQ/product-management-pilot
 codex plugin list
+codex plugin add product@product-management-pilot
 ```
 
-Then install the packs you want from the list the second command shows, using the install command your Codex version prints for a listed plugin.
+Repeat the last command per pack, replacing `product` with any pack name from the list.
 
-Shape, verified 18 December 2026 against the official Codex documentation: each pack carries `.codex-plugin/plugin.json` with name, version, description, author, interface display name and skills path, and the repo carries `.agents/plugins/marketplace.json` with one entry per pack. The four manual skills carry `agents/openai.yaml` with `policy.allow_implicit_invocation: false`, so Codex runs them only when you name them. Honest limit: a live Codex install on a clean machine is part of the fresh-user proof. If your Codex version does not list the packs, use the copy-by-hand path below and open an issue with your Codex version.
+Proven live 18 December 2026 with codex-cli 0.164.0-alpha.9 in a clean, isolated home, from a local copy of this repo: the marketplace listed all 7 packs, all 7 installed and enabled, 44 skills landed in the plugin cache, and the four manual skills kept `policy.allow_implicit_invocation: false` in their installed `agents/openai.yaml`, so Codex runs them only when you name them. One honest limit: the published v0.2.0 marketplace file was missing a required field, so `codex plugin list` showed no packs from that release. That is fixed in this repo and ships in the next release. Until then, add the marketplace from a local clone of this repo, or use the copy-by-hand path below. If your Codex version still does not list the packs, open an issue with your Codex version.
 
 ## Skills CLI (Cursor, Gemini CLI, OpenCode, Copilot, Windsurf and others)
 
-If your agent reads SKILL.md folders, install skill folders with the skills CLI:
+If your agent reads SKILL.md folders, install skill folders with the skills CLI. This path needs Node.js, because it runs through `npx`:
 
 ```bash
 npx skills add ArchibongHQ/product-management-pilot
@@ -76,7 +77,7 @@ Pick the packs or single skills you want when the CLI asks, and pick the agents 
 This path always works, on any operating system. Copying needs no tooling. The check in step 4 uses Python, and your agent can run it for you.
 
 1. Download a pack zip or the full-collection zip from the GitHub Release, or clone the repo. Unzip it anywhere, for example your Downloads folder. The extracted folder is the collection, not your project. Files named `AGENTS.md`, `evidence/` and `examples/` are for people changing or checking the collection. Ignore them.
-2. Make a folder for your idea or product if you do not have one, and open your agent there. Copy the skill folders you want into that project's skills directory (next paragraph). Each skill is one folder with a `SKILL.md` file inside. Copy the whole folder, including any `references/` and `scripts/` inside it.
+2. Make a folder for your idea or product if you do not have one, and open your agent there. Copy the skill folders you want into that project's skills directory (next paragraph). Inside the extracted collection, each pack folder holds a `skills/` folder, and each skill is one folder inside that, with a `SKILL.md` file inside it. For the product pack alone, copy the folders inside `product/skills/`. Copy the whole folder, including any `references/` and `scripts/` inside it.
 3. Restart the agent, or start a fresh session, so it reads the new descriptions.
 4. Run the doctor check below.
 
@@ -95,7 +96,7 @@ Four skills start only when you start them: `start-here`, `ship-check`, `handove
 
 ## Doctor check
 
-After installing, run the doctor, or ask your agent to run it and show you the result. The `tools/` folder sits in the extracted collection folder, so run the command from inside that folder, or give the full path to `tools/doctor.py`. It checks that packs are present, manifests are valid, scripts run, versions match, and a reviewer agent family is available for fresh-agent review. A reviewer family is a second agent that can review work fresh. If the doctor warns that some reviewer tools are missing but the agent you use was found, you can ignore that warning. On Windows the Python command is often `python`, not `python3`.
+After installing, run the doctor, or ask your agent to run it and show you the result. If you copied skill folders by hand, use the `--copied` form further down this section instead of the first command below, because that form checks the folders you actually installed. The `tools/` folder sits in the extracted collection folder, so run the command from inside that folder, or give the full path to `tools/doctor.py`. It checks that packs are present, manifests are valid, scripts run, versions match, and a reviewer agent family is available for fresh-agent review. A reviewer family is a second agent that can review work fresh. If the doctor warns that some reviewer tools are missing but the agent you use was found, you can ignore that warning. On Windows the Python command is often `python`, not `python3`.
 
 ```bash
 python3 tools/doctor.py .
@@ -110,7 +111,7 @@ python3 tools/doctor.py /path/to/your/install
 A clean result prints one line per check and ends with a `SUMMARY` line: PASS, or WARN when only a reviewer tool is missing or a copied pack holds no Python scripts. Both warnings are harmless. Any failure names the pack or file that failed. If you already run other skills, also run the trigger-collision check. It flags two installed skills claiming the same work, so you can keep the one you trust and drop the other:
 
 ```bash
-python3 tools/trigger_collisions.py product ai-shipping agent-teams agent-harness app-stack product-writing
+python3 tools/trigger_collisions.py product ai-shipping agent-teams agent-harness app-stack product-writing pm-core
 ```
 
 Copied the skill folders by hand instead of installing packs? Point the

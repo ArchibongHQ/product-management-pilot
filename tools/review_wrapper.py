@@ -17,6 +17,7 @@ to start. It never silently skips the review.
 """
 import argparse
 import json
+import os
 import shlex
 import shutil
 import subprocess
@@ -49,11 +50,26 @@ def pick_reviewer(order, which=shutil.which):
     return None
 
 
+def split_command(command, windows=None):
+    """Split a reviewer command string into argv.
+
+    POSIX shlex eats backslashes, which destroys Windows paths such
+    as C:\\tools\\reviewer.exe, so on Windows split without POSIX
+    rules and strip the quotes shlex then leaves behind.
+    """
+    if windows is None:
+        windows = os.name == "nt"
+    if windows:
+        return [token.strip('"')
+                for token in shlex.split(command, posix=False)]
+    return shlex.split(command)
+
+
 def build_command(args, config):
     """Return (label, argv) or (None, None) when no reviewer exists."""
     command = args.command or config.get("reviewer_command")
     if command:
-        argv = shlex.split(command) if isinstance(command, str) else list(command)
+        argv = split_command(command) if isinstance(command, str) else list(command)
         return argv[0], argv
     order = [args.reviewer] if args.reviewer else list(
         config.get("reviewer_order") or DEFAULT_ORDER)

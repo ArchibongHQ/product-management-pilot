@@ -7,6 +7,7 @@
     {
       "name": "product",
       "source": {
+        "source": "local",
         "path": "./product"
       },
       "interface": {
@@ -16,6 +17,7 @@
     {
       "name": "ai-shipping",
       "source": {
+        "source": "local",
         "path": "./ai-shipping"
       },
       "interface": {
@@ -25,6 +27,7 @@
     {
       "name": "agent-teams",
       "source": {
+        "source": "local",
         "path": "./agent-teams"
       },
       "interface": {
@@ -34,6 +37,7 @@
     {
       "name": "agent-harness",
       "source": {
+        "source": "local",
         "path": "./agent-harness"
       },
       "interface": {
@@ -43,6 +47,7 @@
     {
       "name": "app-stack",
       "source": {
+        "source": "local",
         "path": "./app-stack"
       },
       "interface": {
@@ -52,6 +57,7 @@
     {
       "name": "product-writing",
       "source": {
+        "source": "local",
         "path": "./product-writing"
       },
       "interface": {
@@ -61,6 +67,7 @@
     {
       "name": "pm-core",
       "source": {
+        "source": "local",
         "path": "./pm-core"
       },
       "interface": {

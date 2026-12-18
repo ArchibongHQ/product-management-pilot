@@ -165,7 +165,8 @@ class ValidateTests(unittest.TestCase):
     def test_dash_scan_is_opt_in(self):
         with tempfile.TemporaryDirectory() as tmp:
             pack = make_pack(tmp)
-            (pack / "README.md").write_text("# Pack\n\nWait \u2014 really.\n")
+            (pack / "README.md").write_text(
+                "# Pack\n\nWait \u2014 really.\n", encoding="utf-8")
             off = run("validate.py", tmp)
             self.assertEqual(off.returncode, 0, off.stdout)
             on = run("validate.py", tmp, "--ban-dashes")
