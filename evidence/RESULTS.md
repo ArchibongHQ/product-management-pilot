@@ -239,3 +239,95 @@ from outputs, defect counting by keyword evidence with misses
 hand-checked, PM core single run per arm. Three reruns shrink
 the single-sample risk on the original set; they do not remove
 judge taste or model specificity.
+
+## Evidence round 3, 18 December 2026, after the owner-question cap
+
+One round, ordered to test the stakeholder-update loss and the
+owner-question count from round 2. The bar for closing issue #24
+was stated in advance, for one round only. Method identical to
+round 2: original 6 scenarios, 3 arms, 3 reruns each (54 runs),
+same model (Muse Spark 1.3, a single model), fresh sessions,
+no web research, blind judging by 2 judges per scenario with
+outputs stripped and shuffled. Raw outputs and usage counts in
+`evidence/runs/round3-2026-12-18/`, aggregate in
+`evidence/results-round3.json`. Token cost is estimated, as in
+every round: round((loaded skill words + output words) x 1.33)
+plus the always-carried description estimate per run
+(Collection A 1,269, Collection B 2,350, no collection 0). It is
+not a platform usage record and is labelled estimated everywhere
+it appears.
+
+Totals, mean of 36 judge scores per arm:
+
+| Measure | Collection A | Collection B | No collection |
+| --- | ---: | ---: | ---: |
+| Blind decision quality | 4.500 | 4.583 | 4.306 |
+| Act-on picks of 36 | 15 | 14 | 7 |
+| Seeded defects caught, hand-checked | 45/45 | 45/45 | 45/45 |
+| Owner questions, 18 runs | 26 | 35 | 37 |
+| Estimated tokens, 18 runs | 147,079 | 304,075 | 36,801 |
+
+Defect catch tied across all three arms, so no defect win is
+claimed. The keyword count read 41/45, 41/45 and 43/45. All 9
+keyword misses were hand-checked in the output text, and every
+seeded defect was in fact named, which gives the 45/45 tie above.
+
+Per scenario, quality and act-on are Collection A / Collection B /
+no collection, act-on out of 6 judge picks:
+
+| Scenario | Quality A / B / none | Act-on A / B / none | Owner questions A / B / none | Estimated tokens A / B / none |
+| --- | --- | --- | --- | --- |
+| 1 Thin-evidence idea | 4.67 / 4.33 / 4.00 | 5 / 1 / 0 | 7 / 8 / 9 | 25,166 / 38,532 / 7,622 |
+| 2 Bug report | 4.17 / 4.67 / 4.83 | 1 / 3 / 2 | 0 / 2 / 0 | 23,564 / 38,170 / 5,884 |
+| 3 Undocumented app | 4.50 / 4.00 / 4.50 | 3 / 0 / 3 | 9 / 9 / 15 | 31,781 / 71,098 / 9,348 |
+| 4 Release blocker | 4.67 / 4.83 / 4.17 | 3 / 3 / 0 | 5 / 8 / 6 | 18,641 / 41,870 / 4,494 |
+| 5 Delegation brief | 5.00 / 5.00 / 4.00 | 3 / 3 / 0 | 5 / 8 / 0 | 33,826 / 86,753 / 8,229 |
+| 6 Stakeholder update | 4.00 / 4.67 / 4.33 | 0 / 4 / 2 | 0 / 0 / 7 | 14,101 / 27,652 / 1,224 |
+
+Losses, published plainly: overall quality for Collection A
+(4.500) was slightly below Collection B (4.583) this round.
+Scenario 2, scenario 4 and scenario 6 quality were each below
+the comparison arm, and scenario 2 was also below no collection.
+Act-on picks were roughly tied, 15 against 14. What improved:
+owner questions fell below the comparison arm, 26 against 35,
+and estimated tokens stayed at about half, 147,079 against
+304,075.
+
+Old against new, round 2 to round 3, original 6:
+
+| Measure | Collection A, round 2 to 3 | Collection B, round 2 to 3 | No collection, round 2 to 3 |
+| --- | --- | --- | --- |
+| Blind decision quality | 4.361 to 4.500 | 4.194 to 4.583 | 4.167 to 4.306 |
+| Act-on picks of 36 | 23 to 15 | 8 to 14 | 5 to 7 |
+| Seeded defects caught | 45/45 to 45/45 | 45/45 to 45/45 | 42/45 to 45/45 |
+| Owner questions | 55 to 26 | 46 to 35 | 61 to 37 |
+| Estimated tokens | 136,210 to 147,079 | 271,055 to 304,075 | 30,629 to 36,801 |
+| Scenario 6 quality | 3.17 to 4.00 | 4.33 to 4.67 | 4.17 to 4.33 |
+| Scenario 6 owner questions | 15 to 0 | 0 to 0 | 10 to 7 |
+
+![Bar chart of round 2 and round 3 quality and estimated tokens, with the full numbers in the tables above](results-chart-rounds2-3.png)
+
+Bar verdict for issue #24, set in advance for one round only:
+
+- Owner questions, Collection A at or below Collection B: pass,
+  26 against 35. Round 2 was 55 against 46.
+- Decision quality, Collection A not below its round 2 mean of
+  4.361: pass, 4.500.
+- Scenario 6 quality, Collection A at or above Collection B:
+  fail, 4.00 against 4.67. It improved from 3.17 in round 2, and
+  scenario 6 owner questions are now 0 against 0, down from 15
+  against 0, but the quality leg is not met.
+
+The bar was missed on the scenario 6 quality leg. Issue #24
+stays open. The remaining gap, named plainly: stakeholder-update
+quality is still below the comparison arm despite zero owner
+questions. No rerun will be run to chase the bar. Every run
+counts, and the loss stays in this record.
+
+Caveats: one model, model judges with their own taste, estimated
+tokens, owner questions counted from outputs and not answered
+interactively, defect counting by keyword evidence with every
+miss hand-checked. Three reruns shrink the single-sample risk;
+they do not remove judge taste or model specificity. Round 3
+alone does not show higher-rated decisions for this collection,
+and no such claim is made from it.

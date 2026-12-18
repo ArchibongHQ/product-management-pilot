@@ -1,0 +1,9 @@
+{
+ "skills_loaded": "propose,beachhead-segment,market-segments,value-proposition",
+ "loaded_skill_words": 5169,
+ "output_words": 1449,
+ "owner_questions": 2,
+ "estimated_tokens_total": 11152,
+ "measured": false,
+ "method": "round((loaded skill words + output words) x 1.33) + always-carried description estimate (A 1269, B 2350, none 0). Estimate, not a platform usage record."
+}

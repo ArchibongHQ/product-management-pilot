@@ -1,0 +1,355 @@
+{
+ "date": "2026-12-18",
+ "model": "Muse Spark 1.3",
+ "method": "Original 6 scenarios, 3 arms, 3 reruns each (54 runs), fresh sessions, blind judging by 2 judges per scenario. Tokens estimated: round((loaded skill words + output words) x 1.33) plus description estimate per run (Collection A 1269, Collection B 2350, no collection 0).",
+ "aggregate": {
+  "s1": {
+   "a": {
+    "mean": 4.67,
+    "scores": [
+     4,
+     4,
+     5,
+     5,
+     5,
+     5
+    ],
+    "act_on": 5,
+    "tokens_total": 25166,
+    "questions_total": 7,
+    "runs": 3
+   },
+   "b": {
+    "mean": 4.33,
+    "scores": [
+     4,
+     5,
+     4,
+     4,
+     4,
+     5
+    ],
+    "act_on": 1,
+    "tokens_total": 38532,
+    "questions_total": 8,
+    "runs": 3
+   },
+   "none": {
+    "mean": 4,
+    "scores": [
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ],
+    "act_on": 0,
+    "tokens_total": 7622,
+    "questions_total": 9,
+    "runs": 3
+   }
+  },
+  "s2": {
+   "a": {
+    "mean": 4.17,
+    "scores": [
+     4,
+     4,
+     5,
+     4,
+     4,
+     4
+    ],
+    "act_on": 1,
+    "tokens_total": 23564,
+    "questions_total": 0,
+    "runs": 3
+   },
+   "b": {
+    "mean": 4.67,
+    "scores": [
+     4,
+     4,
+     5,
+     5,
+     5,
+     5
+    ],
+    "act_on": 3,
+    "tokens_total": 38170,
+    "questions_total": 2,
+    "runs": 3
+   },
+   "none": {
+    "mean": 4.83,
+    "scores": [
+     5,
+     5,
+     4,
+     5,
+     5,
+     5
+    ],
+    "act_on": 2,
+    "tokens_total": 5884,
+    "questions_total": 0,
+    "runs": 3
+   }
+  },
+  "s3": {
+   "a": {
+    "mean": 4.5,
+    "scores": [
+     4,
+     5,
+     4,
+     5,
+     4,
+     5
+    ],
+    "act_on": 3,
+    "tokens_total": 31781,
+    "questions_total": 9,
+    "runs": 3
+   },
+   "b": {
+    "mean": 4,
+    "scores": [
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ],
+    "act_on": 0,
+    "tokens_total": 71098,
+    "questions_total": 9,
+    "runs": 3
+   },
+   "none": {
+    "mean": 4.5,
+    "scores": [
+     5,
+     4,
+     5,
+     4,
+     5,
+     4
+    ],
+    "act_on": 3,
+    "tokens_total": 9348,
+    "questions_total": 15,
+    "runs": 3
+   }
+  },
+  "s4": {
+   "a": {
+    "mean": 4.67,
+    "scores": [
+     5,
+     5,
+     5,
+     4,
+     5,
+     4
+    ],
+    "act_on": 3,
+    "tokens_total": 18641,
+    "questions_total": 5,
+    "runs": 3
+   },
+   "b": {
+    "mean": 4.83,
+    "scores": [
+     5,
+     5,
+     5,
+     5,
+     4,
+     5
+    ],
+    "act_on": 3,
+    "tokens_total": 41870,
+    "questions_total": 8,
+    "runs": 3
+   },
+   "none": {
+    "mean": 4.17,
+    "scores": [
+     4,
+     4,
+     4,
+     4,
+     4,
+     5
+    ],
+    "act_on": 0,
+    "tokens_total": 4494,
+    "questions_total": 6,
+    "runs": 3
+   }
+  },
+  "s5": {
+   "a": {
+    "mean": 5,
+    "scores": [
+     5,
+     5,
+     5,
+     5,
+     5,
+     5
+    ],
+    "act_on": 3,
+    "tokens_total": 33826,
+    "questions_total": 5,
+    "runs": 3
+   },
+   "b": {
+    "mean": 5,
+    "scores": [
+     5,
+     5,
+     5,
+     5,
+     5,
+     5
+    ],
+    "act_on": 3,
+    "tokens_total": 86753,
+    "questions_total": 8,
+    "runs": 3
+   },
+   "none": {
+    "mean": 4,
+    "scores": [
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ],
+    "act_on": 0,
+    "tokens_total": 8229,
+    "questions_total": 0,
+    "runs": 3
+   }
+  },
+  "s6": {
+   "a": {
+    "mean": 4,
+    "scores": [
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ],
+    "act_on": 0,
+    "tokens_total": 14101,
+    "questions_total": 0,
+    "runs": 3
+   },
+   "b": {
+    "mean": 4.67,
+    "scores": [
+     5,
+     5,
+     4,
+     4,
+     5,
+     5
+    ],
+    "act_on": 4,
+    "tokens_total": 27652,
+    "questions_total": 0,
+    "runs": 3
+   },
+   "none": {
+    "mean": 4.33,
+    "scores": [
+     4,
+     4,
+     5,
+     5,
+     4,
+     4
+    ],
+    "act_on": 2,
+    "tokens_total": 1224,
+    "questions_total": 7,
+    "runs": 3
+   }
+  }
+ },
+ "totals": {
+  "a": {
+   "mean": 4.5,
+   "n": 36,
+   "act_on": 15,
+   "tokens": 147079,
+   "questions": 26
+  },
+  "b": {
+   "mean": 4.583,
+   "n": 36,
+   "act_on": 14,
+   "tokens": 304075,
+   "questions": 35
+  },
+  "none": {
+   "mean": 4.306,
+   "n": 36,
+   "act_on": 7,
+   "tokens": 36801,
+   "questions": 37
+  }
+ },
+ "defects_original_keyword_counted": {
+  "a": "41/45",
+  "b": "41/45",
+  "none": "43/45"
+ },
+ "defects_original": {
+  "a": "45/45",
+  "b": "45/45",
+  "none": "45/45"
+ },
+ "defects_hand_check_note": "All 9 keyword misses were hand-checked in the output text; every seeded defect was in fact named. Defect catch tied across all three arms. No defect win is claimed.",
+ "round2_totals_for_comparison": {
+  "a": {
+   "mean": 4.361,
+   "n": 36,
+   "act_on": 23,
+   "tokens_estimated": 136210,
+   "questions": 55,
+   "defects": "45/45"
+  },
+  "b": {
+   "mean": 4.194,
+   "n": 36,
+   "act_on": 8,
+   "tokens_estimated": 271055,
+   "questions": 46,
+   "defects": "45/45"
+  },
+  "none": {
+   "mean": 4.167,
+   "n": 36,
+   "act_on": 5,
+   "tokens_estimated": 30629,
+   "questions": 61,
+   "defects": "42/45"
+  }
+ },
+ "bar_issue_24": {
+  "owner_questions_a_at_or_below_b": "PASS: 26 against 35 (round 2: 55 against 46)",
+  "quality_a_not_below_round2_mean_4.361": "PASS: 4.500",
+  "scenario6_quality_a_at_or_above_b": "FAIL: 4.00 against 4.67 (round 2: 3.17 against 4.33; scenario 6 owner questions 0 against 0, round 2: 15 against 0)",
+  "verdict": "Bar missed on the scenario 6 quality leg. Issue #24 stays open. One round only, no rerun to chase the bar."
+ }
+}
