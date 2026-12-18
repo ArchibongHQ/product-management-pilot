@@ -4,6 +4,15 @@ All notable changes to this collection are recorded here. Versions
 follow semantic versioning: MAJOR for breaking changes, MINOR for
 new skills or packs, PATCH for fixes and wording.
 
+## 0.1.5
+
+TypeScript templates typechecked. A strict tsconfig sits beside
+the embedded-agents templates and CI runs pinned TypeScript
+5.9.3 against it. The check found one real error: the redaction
+helper rejected the audit record type. Fixed at cause by
+widening the generic constraint, no runtime behaviour change.
+Templates now typecheck clean with no installs.
+
 ## 0.1.4
 
 Codex shapes verified against the official Codex documentation
