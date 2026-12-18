@@ -44,7 +44,7 @@ Last verified: 18 December 2026, against release v0.3.2.
 | Codex plugin install | Proven live | All 7 packs installed and enabled in a clean, isolated home, 18 December 2026. See [Works with](#works-with) |
 | Claude Code marketplace | Shape-verified | Manifests follow the marketplace shape and pass the validator. A live install on a clean machine is not yet claimed |
 | Copied skill folders | Proven in CI and simulation | CI downloads the published zip and installs by the documented copy route on Windows, macOS and Ubuntu. Fresh-user runs are labelled simulated. In-person proof is still owed. See [evidence/FRESH-USER-PROOF.md](evidence/FRESH-USER-PROOF.md) |
-| Comparative evidence | Published, with losses | Two rounds, blind judging, full data in [evidence/RESULTS.md](evidence/RESULTS.md) |
+| Comparative evidence | Published, with losses | Three rounds, blind judging, full data in [evidence/RESULTS.md](evidence/RESULTS.md) |
 | Proof build | Local example, gate says no-go | Labelled as our own example, not live, no users, no payments. See [examples/proof-build](examples/proof-build/README.md) |
 
 Anything not in this table as shipped or proven should be read as planned, not done. The roadmap at the end separates next work from shipped work.
@@ -234,30 +234,48 @@ Config lives in your own repository. An example with documented defaults is [too
 
 ## Evidence and limits
 
-Two comparative rounds have been run, 18 December 2026: the
+Three comparative rounds have been run, 18 December 2026: the
 first 6 frozen scenarios, 3 arms, one run per arm; then, after
 fixes for the published loss, the same 6 scenarios at 3 reruns
-per arm plus 6 PM core scenarios. Blind judging throughout.
-Wins shown here, full data including losses in
+per arm plus 6 PM core scenarios; then the same 6 scenarios at
+3 reruns per arm again, after owner questions were capped at
+three. Blind judging throughout, one model. The numbers below
+show rounds 2 and 3 together, because round 3 alone does not
+support the round 2 claim. Full data including losses in
 [evidence/RESULTS.md](evidence/RESULTS.md).
 
-![Bar chart of comparative evidence results, with the full numbers in evidence/RESULTS.md](evidence/results-chart.png)
+![Bar chart of round 2 and round 3 blind decision quality and estimated tokens for this collection, the comparison collection and no collection, with the full numbers in evidence/RESULTS.md](evidence/results-chart-rounds2-3.png)
 
 - Round 2, original 6: blind decision quality 4.36 of 5 against
   4.19 for the comparison collection and 4.17 for no collection.
-  Act-on picks 23 of 36 against 8. Estimated tokens about half,
-  136,210 against 271,055 over 18 runs each.
-- Defect catch tied at 45 of 45 seeded defects in round 2, so no
-  defect-catch win is claimed. The scenario lost twice in round 1
-  scored 5.0 in all three round 2 reruns. A different scenario,
-  the stakeholder update, was lost in round 2 and is published
-  with its cause.
-- Owner questions remain higher than the comparison collection,
-  55 against 46 over 18 runs, down from 55 against 51 over 6.
-  That bar is not met and is stated, not hidden.
-- PM core scenarios: quality 4.75 against 4.50, tokens lower,
-  questions lower, seeded defects keyword-counted below the bare
-  agent. Single run per arm.
+  Act-on picks 23 of 36 against 8. Owner questions 55 against
+  46. Estimated tokens about half, 136,210 against 271,055
+  over 18 runs each.
+- Round 3, original 6: blind decision quality 4.50 against 4.58
+  for the comparison collection and 4.31 for no collection, so
+  slightly below the comparison collection this round. Act-on
+  picks 15 of 36 against 14, roughly tied. Owner questions 26
+  against 35, now below the comparison collection. Estimated
+  tokens about half, 147,079 against 304,075 over 18 runs each.
+- Rounds 2 and 3 together: quality roughly even, 4.43 against
+  4.39 over 72 judge scores each. Act-on picks 38 against 22 of
+  72. Owner questions equal, 81 each over 36 runs. Estimated
+  tokens about half, 283,289 against 575,130. That is the claim
+  the combined data supports. No higher-rated-decisions claim
+  is made from round 3 alone.
+- Defect catch tied at 45 of 45 seeded defects for both
+  collections in rounds 2 and 3, and for no collection too in
+  round 3 after hand-checking every keyword miss, so no
+  defect-catch win is claimed. The stakeholder-update scenario
+  lost in round 2 improved in round 3, quality 3.17 to 4.00 and
+  owner questions 15 to 0, but stayed below the comparison
+  collection at 4.67. The bar set for closing that issue was
+  missed on that one leg, and
+  [issue #24](https://github.com/ArchibongHQ/product-management-pilot/issues/24)
+  stays open.
+- PM core scenarios, round 2 only: quality 4.75 against 4.50,
+  tokens lower, questions lower, seeded defects keyword-counted
+  below the bare agent. Single run per arm.
 
 One proof build exists: [examples/proof-build](examples/proof-build/README.md), a clinic appointment waitlist built by following the Pilot flow. It is our own local example, not live, with no users and no payments. Its gate answer is no-go for real use, with reasons.
 
@@ -311,7 +329,7 @@ AGENTS.md                              rules for agents working in this repo
 
 Current release: **v0.3.2** (18 December 2026). The product management core pack shipped in version 0.2.0 as pm-core. Nothing removes a shipped skill without a major version and a migration note.
 
-**Next:** work driven by evidence, including a further evidence round after the stakeholder-update loss recorded in round 2, a live install proof on a clean machine for the marketplace path, and fixes users report.
+**Next:** work driven by evidence, including the stakeholder-update quality gap that kept issue #24 open after round 3, a live install proof on a clean machine for the marketplace path, and fixes users report.
 
 **Not planned:** telemetry, an account with us, a hosted service you must use, or a house writing style. Each would break a promise made above.
 
