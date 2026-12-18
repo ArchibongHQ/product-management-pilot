@@ -4,6 +4,14 @@ All notable changes to this collection are recorded here. Versions
 follow semantic versioning: MAJOR for breaking changes, MINOR for
 new skills or packs, PATCH for fixes and wording.
 
+## 0.3.1
+
+Evidence round 2 published: original 6 scenarios at 3 reruns per
+arm plus 6 PM core scenarios, blind judging. Quality and token
+wins held, defect catch tied, owner questions bar not met,
+scenario 6 loss published. Product-writing output shape fixed to
+sendable first, apparatus after, unproven until a future round.
+
 ## 0.3.0
 
 Decision-ready reports and field proof. Ship-check gained an
