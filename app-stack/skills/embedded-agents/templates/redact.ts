@@ -14,6 +14,6 @@ export function redactValue(value: unknown): unknown {
   }
   return value;
 }
-export function redactRecord<T extends Record<string, unknown>>(rec: T): T {
+export function redactRecord<T extends object>(rec: T): T {
   return redactValue(rec) as T;
 }
